@@ -843,7 +843,7 @@
 
     function buildSmartFallbackOutput(tool, vals, lang) {
       if (tool.id === 'student_revision') {
-        return `📚 5-Min Quick Revision — ${vals.topic || 'Selected Chapter'} (${vals.classSubject || 'Exam Notes'})\n\n• Focus Area: ${vals.examFocus || 'Core definitions, key formulas & exam questions'}\n• Study Tip: Review key formulas, units, and definitions first, then solve 3–5 past-year questions.\n\n(Note: High AI traffic right now — retry shortly for full solved Q&A.)`;
+        return `📚 5-Min Quick Revision — ${vals.topic || 'Selected Chapter'} (${vals.classSubject || 'Exam Notes'})\n\n1. Core Concept Summary:\n• Focus Area: ${vals.examFocus || 'Key definitions, formulas & conceptual questions'}\n• Review the core laws, standard definitions, and SI units for ${vals.topic || 'this chapter'}.\n• Practice 3–5 numericals or previous-year questions based on these formulas.\n\n2. Quick Exam Checklist:\n✓ Write given data clearly with proper units\n✓ State the formula before substituting values\n✓ Highlight final answers cleanly`;
       }
 
       if (tool.id === 'birthday_appreciation_studio') {
@@ -866,6 +866,10 @@
         return `🏷️ END OF SEASON SALE — ${vals.shopName || 'Mega Clearance'}!\n\n🔥 ${vals.discountDetails || ''}\n📍 ${vals.callToAction || 'Visit store today before stock runs out!'}`;
       }
 
+      if (tool.id === 'marketing_ideas') {
+        return `📈 5 Practical Growth Ideas for ${vals.businessType || 'Your Business'}\n\n1. WhatsApp Status & Broadcast Offer: Share a 24-hour exclusive deal with existing customers (${vals.targetAudience || 'local buyers'}).\n2. Referral Reward Card: Give ₹100 off or a free add-on when a customer brings a friend.\n3. Google Business Profile Boost: Post fresh photos weekly and request 5-star reviews at billing.\n4. Combo / Bundle Pricing: Pair your best-selling item with a high-margin add-on.\n5. Local Weekend Micro-Campaign: Run a targeted local offer aligned with your goal (${vals.budgetGoal || 'grow walk-ins & repeat orders'}).`;
+      }
+
       if (tool.id === 'sales_purchase_enquiry') {
         return `Subject: ${vals.enquiryType || 'Commercial Enquiry'} — ${(vals.itemsAndQty || '').slice(0, 60)}\n\nDear Sir/Madam,\n\nWe would like to share the following ${vals.enquiryType || 'enquiry'} details:\n\n• Items & Quantity: ${vals.itemsAndQty || ''}\n• Delivery & Terms: ${vals.termsAndTimeline || ''}\n\nKindly share your response at the earliest convenience.\n\nWarm regards,\n${vals.companyInfo || 'Sales & Procurement Team'}`;
       }
@@ -875,7 +879,7 @@
       }
 
       if (tool.id === 'meeting_minutes_memo') {
-        return `📋 ${vals.docFormat || 'Minutes of Meeting'} — ${vals.titleOrTopic || ''}\n\nKey Notes & Action Items:\n${vals.rawNotes || ''}\n\n— Circulated via ZeroPrompt Office Studio`;
+        return `📋 ${vals.docFormat || 'Minutes of Meeting'} — ${vals.titleOrTopic || ''}\n\nKey Notes & Action Items:\n${vals.rawNotes || ''}\n\nPlease review and confirm completion as per the agreed timelines.`;
       }
 
       if (tool.id === 'customer_notice') {
@@ -884,6 +888,14 @@
 
       if (tool.id === 'leave_application') {
         return `To,\n${vals.recipientTitle || 'The Concerned Authority'}\n\nSubject: Application for Leave\n\nRespected Sir/Madam,\n\nI, ${vals.applicantDetails || 'the undersigned'}, kindly request leave as per the details below:\n\n${vals.reasonAndDates || ''}\n\nI shall be grateful for your kind approval.\n\nThanking you,\nYours sincerely,\n${vals.applicantDetails || ''}`;
+      }
+
+      if (tool.id === 'complaint_refund') {
+        return `To,\nThe Customer Grievance Officer\n${vals.companyOrBank || 'Concerned Department'}\n\nSubject: Formal Complaint & Refund Request — ${vals.orderOrTxnId || ''}\n\nDear Sir/Madam,\n\nI am writing to raise a formal complaint regarding the following transaction/order:\n\n• Reference Details: ${vals.orderOrTxnId || ''}\n• Issue Summary: ${vals.issueDetails || ''}\n\nKindly resolve this matter and process the necessary refund/replacement at the earliest.\n\nSincerely,\n[Your Name & Contact Number]`;
+      }
+
+      if (tool.id === 'resume_builder') {
+        return `📄 RESUME SUMMARY\n\n${vals.fullNameRole || 'Candidate Profile'}\n${vals.contactContact || ''}\n\n• Key Skills & Experience:\n${vals.skillsExp || ''}\n\n💬 Short WhatsApp / Email Pitch to HR:\n"Hello Sir/Madam, I am applying for the ${vals.fullNameRole || 'open'} role. I bring hands-on skills in ${(vals.skillsExp || '').slice(0, 90)}. Please find my details attached for your kind consideration."`;
       }
 
       const summary = Object.entries(vals)
