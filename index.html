@@ -789,28 +789,22 @@
     ];
 
     // =========================================================================
-    // 2. APPLICATION STATE & STORAGE HELPERS
+    // 2. APPLICATION STATE & HELPERS
     // =========================================================================
-    function getTodayKey() {
+    function getTodayDateKey() {
       return new Date().toISOString().slice(0, 10);
     }
 
     function loadDailyRuns() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.runs) || '{}');
-        return raw.date === getTodayKey() ? Number(raw.count || 0) : 0;
+        return raw.date === getTodayDateKey() ? Number(raw.count || 0) : 0;
       } catch (_) {
         return 0;
       }
     }
 
-    function saveDailyRuns(count) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.runs, JSON.stringify({ date: getTodayKey(), count }));
-      } catch (_) {}
-    }
-
-    function loadHistory() {
+    function loadSavedHistory() {
       try {
         const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
         return Array.isArray(arr) ? arr : [];
@@ -819,27 +813,85 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     const state = {
-      lang: localStorage.getItem(STORAGE_KEYS.lang) || 'en',
+      lang: (() => {
+        try { return localStorage.getItem(STORAGE_KEYS.lang) || 'en'; } catch (_) { return 'en'; }
+      })(),
       activeCategory: 'all',
       activeToolId: TOOLS[0].id,
-      formValues: {},
+      formValues: { ratio: '1:1' },
       includeVisual: true,
       uploadedMedia: null,
       isGenerating: false,
       lastOutputText: '',
       lastImageUrl: '',
       runsUsedToday: loadDailyRuns(),
-      isPro: localStorage.getItem(STORAGE_KEYS.pro) === 'true',
-      history: loadHistory()
+      isPro: (() => {
+        try { return localStorage.getItem(STORAGE_KEYS.pro) === 'true'; } catch (_) { return false; }
+      })(),
+      history: loadSavedHistory()
     };
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function buildSmartFallbackOutput(tool, vals, lang) {
+      if (tool.id === 'student_revision') {
+        return `📚 5-Min Quick Revision — ${vals.topic || 'Selected Chapter'} (${vals.classSubject || 'Exam Notes'})\n\n• Focus Area: ${vals.examFocus || 'Core definitions, key formulas & exam questions'}\n• Study Tip: Review key formulas, units, and definitions first, then solve 3–5 past-year questions.\n\n(Note: High AI traffic right now — retry shortly for full solved Q&A.)`;
+      }
+
+      if (tool.id === 'birthday_appreciation_studio') {
+        return `🎉 ${vals.headline || 'Warmest Wishes!'}\n\n${vals.details || 'Wishing you happiness, appreciation, and continued success!'}\n\n— Sent with warm regards ✨`;
+      }
+
+      if (tool.id === 'ai_image_studio') {
+        return `✨ ${vals.headline || 'Special Announcement!'}\n\n${vals.details || ''}\n\n📲 Message or visit us today to grab this offer!`;
+      }
+
+      if (tool.id === 'festive_offers') {
+        return `🪔 ${vals.occasion || 'Special Offer'} at ${vals.shopName || 'Our Store'}!\n\n🎁 ${vals.offerDetails || ''}\n⏰ ${vals.validity || 'Limited time offer!'}\n\n📲 Forward to family & friends or WhatsApp us to book now!`;
+      }
+
+      if (tool.id === 'product_description') {
+        return `🛍️ ${vals.productName || 'Featured Product'}\n\n✅ Key Highlights:\n${vals.features || ''}\n\n💰 Price & Order: ${vals.priceOffer || 'DM / WhatsApp for best price & fast delivery!'}`;
+      }
+
+      if (tool.id === 'eoss_sale') {
+        return `🏷️ END OF SEASON SALE — ${vals.shopName || 'Mega Clearance'}!\n\n🔥 ${vals.discountDetails || ''}\n📍 ${vals.callToAction || 'Visit store today before stock runs out!'}`;
+      }
+
+      if (tool.id === 'sales_purchase_enquiry') {
+        return `Subject: ${vals.enquiryType || 'Commercial Enquiry'} — ${(vals.itemsAndQty || '').slice(0, 60)}\n\nDear Sir/Madam,\n\nWe would like to share the following ${vals.enquiryType || 'enquiry'} details:\n\n• Items & Quantity: ${vals.itemsAndQty || ''}\n• Delivery & Terms: ${vals.termsAndTimeline || ''}\n\nKindly share your response at the earliest convenience.\n\nWarm regards,\n${vals.companyInfo || 'Sales & Procurement Team'}`;
+      }
+
+      if (tool.id === 'office_email') {
+        return `Subject: Regarding ${vals.emailPurpose || 'Update'} — ${vals.recipient || ''}\n\nDear ${vals.recipient || 'Sir/Madam'},\n\nI hope this email finds you well.\n\n${vals.keyPoints || ''}\n\nPlease let me know if you need any further information.\n\nBest regards,\n[Your Name]`;
+      }
+
+      if (tool.id === 'meeting_minutes_memo') {
+        return `📋 ${vals.docFormat || 'Minutes of Meeting'} — ${vals.titleOrTopic || ''}\n\nKey Notes & Action Items:\n${vals.rawNotes || ''}\n\n— Circulated via ZeroPrompt Office Studio`;
+      }
+
+      if (tool.id === 'customer_notice') {
+        return `📢 IMPORTANT NOTICE — ${vals.issuer || ''}\n\n${vals.announcement || ''}\n\n${vals.emergencyContact ? `📞 ${vals.emergencyContact}` : ''}`;
+      }
+
+      if (tool.id === 'leave_application') {
+        return `To,\n${vals.recipientTitle || 'The Concerned Authority'}\n\nSubject: Application for Leave\n\nRespected Sir/Madam,\n\nI, ${vals.applicantDetails || 'the undersigned'}, kindly request leave as per the details below:\n\n${vals.reasonAndDates || ''}\n\nI shall be grateful for your kind approval.\n\nThanking you,\nYours sincerely,\n${vals.applicantDetails || ''}`;
+      }
+
+      const summary = Object.entries(vals)
+        .filter(([k, v]) => k !== 'ratio' && String(v || '').trim())
+        .map(([, v]) => `• ${v}`)
+        .join('\n');
+
+      return `${tool.title}\n\n${summary}`;
     }
 
     // =========================================================================
@@ -1485,7 +1537,8 @@
       setLoadingProgress('Finalizing output...', 'Almost ready', 100);
 
       if (!outputText) {
-        outputText = buildSmartFallbackOutput(tool, state.formValues, state.lang, serverErrorReason);
+        if (serverErrorReason) console.warn('ZeroPrompt Server AI fallback:', serverErrorReason);
+        outputText = buildSmartFallbackOutput(tool, state.formValues, state.lang);
       }
 
       state.lastOutputText = outputText;
@@ -1493,7 +1546,9 @@
 
       if (!state.isPro) {
         state.runsUsedToday += 1;
-        saveDailyRuns(state.runsUsedToday);
+        try {
+          localStorage.setItem(STORAGE_KEYS.runs, JSON.stringify({ date: getTodayDateKey(), count: state.runsUsedToday }));
+        } catch (_) {}
         updateCreditUI();
       }
 
@@ -1502,24 +1557,21 @@
 
       const imgContainer = document.getElementById('generated-image-container');
       const imgEl = document.getElementById('generated-image-el');
-      if (imgContainer && imgEl) {
-        if (imageUrl) {
-          imgEl.src = imageUrl;
-          imgContainer.classList.remove('hidden');
-        } else {
-          imgContainer.classList.add('hidden');
-        }
+      if (imageUrl && imgContainer && imgEl) {
+        imgEl.src = imageUrl;
+        imgContainer.classList.remove('hidden');
+      } else if (imgContainer) {
+        imgContainer.classList.add('hidden');
       }
 
-      const outputBox = document.getElementById('output-text-box');
-      if (outputBox) outputBox.textContent = outputText;
+      const textBox = document.getElementById('output-text-box');
+      if (textBox) textBox.textContent = outputText;
 
       const modeIndicator = document.getElementById('ai-mode-indicator');
       if (modeIndicator) {
-        const imgNote = shouldGenerateImage && !imageUrl && imageErrorReason ? ` | Image note: ${imageErrorReason}` : '';
         modeIndicator.textContent = usedServerAI
-          ? `⚡ Secure Server AI${imgNote}`
-          : `⚡ Offline Template${serverErrorReason ? ` (${serverErrorReason})` : ''}`;
+          ? '⚡ Secure Server AI'
+          : '⚡ Smart Instant Template';
       }
 
       saveToHistory(tool, outputText, imageUrl);
