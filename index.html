@@ -274,6 +274,11 @@
     </div>
   </main>
 
+  <!-- Subtle Site Footer -->
+  <footer class="py-4 text-center border-t border-slate-200/70 bg-white/60 no-print">
+    <p class="text-[11px] font-medium text-slate-400 tracking-wide">zeroprompt.info</p>
+  </footer>
+
   <!-- History Drawer Modal -->
   <div id="history-drawer" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end">
     <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
@@ -1230,52 +1235,66 @@
         vals.callToAction ||
         vals.emergencyContact ||
         vals.classSubject ||
-        'ZeroPrompt Studio';
+        '';
 
       const centerX = w / 2;
       ctx.textAlign = 'center';
 
       // Top Badge Pill
+      const isWide = w > h;
       ctx.font = 'bold 24px Inter, sans-serif';
       const pillW = Math.min(w - pad * 3, ctx.measureText(badgeText).width + 64);
-      const pillY = pad + 56;
+      const pillY = pad + (isWide ? 36 : 56);
       ctx.fillStyle = accent;
       ctx.beginPath();
-      ctx.roundRect(centerX - pillW / 2, pillY, pillW, 50, 25);
+      ctx.roundRect(centerX - pillW / 2, pillY, pillW, 48, 24);
       ctx.fill();
 
       ctx.fillStyle = textCol === '#0f172a' ? '#ffffff' : '#0f172a';
-      ctx.fillText(badgeText, centerX, pillY + 33);
+      ctx.fillText(badgeText, centerX, pillY + 32);
 
       // Main Headline
-      const headSize = headline.length > 36 ? 48 : 62;
+      const headSize = isWide ? (headline.length > 34 ? 44 : 54) : (headline.length > 36 ? 48 : 62);
       ctx.font = `800 ${headSize}px Inter, sans-serif`;
       ctx.fillStyle = textCol;
-      const afterHeadY = wrapCanvasText(ctx, headline, centerX, pillY + 135, w - pad * 3.2, headSize * 1.22, 4);
+      const afterHeadY = wrapCanvasText(ctx, headline, centerX, pillY + (isWide ? 105 : 135), w - pad * 3.0, headSize * 1.18, isWide ? 2 : 4);
 
       // Divider bar
       ctx.fillStyle = accent;
-      ctx.fillRect(centerX - 70, afterHeadY + 18, 140, 6);
+      ctx.fillRect(centerX - 70, afterHeadY + (isWide ? 8 : 18), 140, 6);
 
-      // Body details
-      const bodySize = body.length > 140 ? 30 : 34;
+      // Body details (clamped above footer strip so text never overlaps)
+      const stripH = 62;
+      const stripY = h - pad - stripH - (isWide ? 22 : 36);
+      const maxBodyY = footer ? stripY - 24 : h - pad - 30;
+      const bodyStartY = afterHeadY + (isWide ? 54 : 82);
+      const bodySize = isWide ? 28 : (body.length > 140 ? 30 : 34);
+      const lineHeight = bodySize * 1.35;
+      const allowedLines = Math.max(1, Math.min(isWide ? 3 : 6, Math.floor((maxBodyY - bodyStartY) / lineHeight) + 1));
+
       ctx.font = `500 ${bodySize}px Inter, sans-serif`;
       ctx.fillStyle = subCol;
-      wrapCanvasText(ctx, body, centerX, afterHeadY + 82, w - pad * 3.4, bodySize * 1.38, 6);
+      wrapCanvasText(ctx, body, centerX, bodyStartY, w - pad * 3.2, lineHeight, allowedLines);
 
-      // Bottom Highlight Strip
+      // Bottom Highlight Strip (only drawn when footer text exists)
       if (footer) {
-        const stripH = 68;
-        const stripY = h - pad - stripH - 36;
-        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.fillStyle = 'rgba(0,0,0,0.25)';
         ctx.beginPath();
         ctx.roundRect(pad + 36, stripY, w - (pad + 36) * 2, stripH, 16);
         ctx.fill();
 
-        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.font = 'bold 25px Inter, sans-serif';
         ctx.fillStyle = accent;
-        ctx.fillText(String(footer).slice(0, 65), centerX, stripY + 43);
+        ctx.fillText(String(footer).slice(0, 68), centerX, stripY + 40);
       }
+
+      // Subtle small watermark on the lower side
+      ctx.save();
+      ctx.globalAlpha = 0.72;
+      ctx.font = '500 16px Inter, sans-serif';
+      ctx.fillStyle = subCol;
+      ctx.fillText('zeroprompt.info', centerX, h - Math.round(pad * 0.42));
+      ctx.restore();
 
       return canvas.toDataURL('image/png');
     }
