@@ -317,32 +317,20 @@
     // =========================================================================
     // 1. CATEGORIES & 14 ZERO-PROMPT TOOLS CATALOG
     // =========================================================================
+    const DAILY_FREE_LIMIT = 5;
+    const STORAGE_KEYS = {
+      lang: 'zp_lang_v3',
+      runs: 'zp_runs_v3',
+      pro: 'zp_pro_v3',
+      history: 'zp_history_v3'
+    };
+
     const CATEGORIES = [
-      {
-        id: 'all',
-        label: 'All Tools',
-        description: 'Browse all 14 zero-prompt AI tools — posters, birthday & appreciation cards, sales/purchase enquiries, emails, office docs & study notes.'
-      },
-      {
-        id: 'posters_cards',
-        label: 'Posters & Cards',
-        description: 'Design HD promotional posters, retail sale banners, birthday cards, thank-you notes, and employee appreciation posters in seconds.'
-      },
-      {
-        id: 'office_sales',
-        label: 'Office & Enquiries',
-        description: 'Write professional client emails, B2B sales/purchase enquiries (RFQ & quotations), meeting minutes, and office memos effortlessly.'
-      },
-      {
-        id: 'shop_marketing',
-        label: 'Shop & Marketing',
-        description: 'Create catalog descriptions, End of Season Sale broadcasts, festive offers, and local growth plans for shops and sellers.'
-      },
-      {
-        id: 'daily_students',
-        label: 'Daily & Students',
-        description: 'Generate customer notices, leave applications, refund escalations, 5-minute exam revision notes, and resumes.'
-      }
+      { id: 'all', label: 'All Tools (14)', description: 'Browse all 14 zero-prompt AI tools — posters, birthday & appreciation cards, sales/purchase enquiries, emails, notices, and study notes.' },
+      { id: 'posters_cards', label: 'Posters & Cards (3)', description: 'Create ready-to-download HD posters, birthday wishes, employee appreciation certificates, and festive banners.' },
+      { id: 'shop_sales', label: 'Shop & Marketing (4)', description: 'Write product descriptions, End of Season Sale offers, festive deals, and local marketing growth plans.' },
+      { id: 'office_comms', label: 'Office & Enquiries (5)', description: 'Draft sales/purchase enquiries (RFQ), formal emails, meeting minutes (MOM), customer notices, and leave applications.' },
+      { id: 'students_jobs', label: 'Students & Jobs (2)', description: 'Revise any chapter in 5 minutes with verified answers or generate an ATS-friendly resume & HR pitch note.' }
     ];
 
     const TOOLS = [
@@ -350,1194 +338,496 @@
         id: 'ai_image_studio',
         category: 'posters_cards',
         icon: '🎨',
-        badge: 'HD POSTER',
         shortTitle: 'Poster & Banner Studio',
-        shortDesc: 'Sale posters, event & hiring flyers',
+        shortDesc: 'Sale posters, event flyers & promos',
         title: 'AI Poster & Banner Studio',
-        subtitle: 'Generate eye-catching promotional posters, job flyers & event banners with matching captions',
+        subtitle: 'Create eye-catching sale posters, event flyers & WhatsApp promos in one tap',
+        badge: 'HD POSTER + CAPTION',
         isImageTool: true,
         presets: [
           {
-            label: '🛍️ Weekend Sale Poster',
+            label: 'Weekend Mega Sale',
             values: {
               posterPurpose: 'Retail Sale / Offer Poster',
+              style: 'Bold Red & Gold Festive Sale Banner',
               headline: 'FLAT 40% OFF — WEEKEND MEGA SALE!',
-              details: 'Shreeji Fashion & Lifestyle, Main Market. Valid Fri–Sun on Kurtis, Sarees & Menswear. Call 98765-43210.',
-              style: 'Festive Sale Poster Banner',
-              ratio: '1:1'
+              details: 'Valid on Kurtis, Sarees & Festive Wear • Free Gift on orders above ₹1,499 • Visit Sharma Fashion Store, Main Market'
             }
           },
           {
-            label: '💼 Walk-In Hiring Flyer',
+            label: 'Walk-in Hiring Flyer',
             values: {
-              posterPurpose: 'Hiring / Job Vacancy Flyer',
-              headline: 'WE ARE HIRING — SALES & OFFICE STAFF',
-              details: 'Apex Enterprises, Sector 18. Salary ₹18,000–₹25,000 + Incentives. Walk-in interviews Mon–Fri, 11 AM to 4 PM.',
-              style: 'Clean Modern Corporate Flyer',
-              ratio: '4:5'
+              posterPurpose: 'Hiring / Walk-in Interview Flyer',
+              style: 'Clean Modern Corporate Blue Poster',
+              headline: 'WE ARE HIRING — SALES & OFFICE EXECUTIVES',
+              details: 'Salary ₹18,000–₹25,000 + Incentives • Walk-in Interview: Sat & Sun, 11 AM–4 PM • Call/WhatsApp: 98110-XXXXX'
             }
           },
           {
-            label: '🎓 Workshop / Event Poster',
+            label: 'Coaching / Workshop',
             values: {
-              posterPurpose: 'Event / Workshop / Seminar',
-              headline: 'FREE DIGITAL MARKETING WORKSHOP',
-              details: 'Learn WhatsApp & Instagram growth for local businesses. Sunday 10:30 AM at Town Hall Auditorium. Limited 50 seats!',
-              style: 'Vibrant Event & Workshop Poster',
-              ratio: '1:1'
+              posterPurpose: 'Event / Workshop Flyer',
+              style: 'Vibrant Indigo & Amber Education Banner',
+              headline: 'FREE SPOKEN ENGLISH & AI WORKSHOP',
+              details: 'Live Demo Batch This Sunday at 10:30 AM • Limited to 30 Seats • Certificate Included • Register on WhatsApp'
             }
           }
         ],
         fields: [
-          {
-            id: 'posterPurpose',
-            label: 'Poster Purpose',
-            type: 'select',
-            options: [
-              'Retail Sale / Offer Poster',
-              'New Product / Menu Launch',
-              'Event / Workshop / Seminar',
-              'Hiring / Job Vacancy Flyer',
-              'Festival Greeting & Store Promo'
-            ]
-          },
-          {
-            id: 'headline',
-            label: 'Main Bold Headline (Shown on Poster)',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., FLAT 50% OFF END OF SEASON SALE'
-          },
-          {
-            id: 'details',
-            label: 'Offer, Date, Venue & Contact Details',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Valid till Sunday at Gupta Electronics, MG Road. Free home delivery!'
-          },
-          {
-            id: 'style',
-            label: 'Visual Design Style',
-            type: 'select',
-            options: [
-              'Festive Sale Poster Banner',
-              'Clean Modern Corporate Flyer',
-              'Vibrant Event & Workshop Poster',
-              'Premium Luxury Product Poster',
-              'Minimalist Studio Product Shot'
-            ]
-          },
-          {
-            id: 'ratio',
-            label: 'Poster Size / Aspect Ratio',
-            type: 'select',
-            options: ['1:1', '4:5', '9:16', '16:9']
-          }
+          { id: 'posterPurpose', label: 'Poster Category / Purpose', type: 'select', options: ['Retail Sale / Offer Poster', 'New Product Launch', 'Event / Workshop Flyer', 'Hiring / Walk-in Interview Flyer', 'Festival Greeting Banner'] },
+          { id: 'style', label: 'Visual Color Theme', type: 'select', options: ['Bold Red & Gold Festive Sale Banner', 'Clean Modern Corporate Blue Poster', 'Vibrant Indigo & Amber Education Banner', 'Royal Navy & Gold Luxury Poster'] },
+          { id: 'headline', label: 'Main Bold Headline', type: 'text', placeholder: 'e.g., FLAT 40% OFF — WEEKEND MEGA SALE!', required: true },
+          { id: 'details', label: 'Offer / Venue / Contact Details', type: 'textarea', placeholder: 'e.g., Valid till Sunday • Address & WhatsApp number', required: true }
         ]
       },
       {
         id: 'birthday_appreciation_studio',
         category: 'posters_cards',
         icon: '🎂',
-        badge: 'CARDS & POSTERS',
         shortTitle: 'Birthday & Appreciation',
-        shortDesc: 'Birthday, thank-you & award cards',
+        shortDesc: 'Greeting cards & recognition posters',
         title: 'Birthday & Appreciation Card Studio',
-        subtitle: 'Create printable & WhatsApp birthday cards, employee appreciation posters & thank-you cards',
+        subtitle: 'Generate printable greeting cards, employee appreciation certificates & thank-you posters',
+        badge: 'HD CARD + WISHES',
         isImageTool: true,
         presets: [
           {
-            label: '🎂 Birthday Card',
+            label: 'Birthday Card',
             values: {
               cardCategory: 'Birthday Greeting Card',
-              headline: 'HAPPY BIRTHDAY, AARAV!',
-              details: 'Wishing you a year filled with good health, happiness, and grand success! Warm wishes from Team Horizon.',
-              style: 'Warm Celebration Floral & Gold Card',
-              ratio: '1:1'
+              style: 'Warm Celebration Floral & Pink Confetti Card',
+              headline: 'Happy Birthday, Ananya! 🎂✨',
+              details: 'Wishing you a year filled with good health, laughter, and big milestones ahead. Warm wishes from the entire team!'
             }
           },
           {
-            label: '🏆 Employee Appreciation',
+            label: 'Employee Appreciation',
             values: {
-              cardCategory: 'Employee / Team Appreciation Poster',
-              headline: 'STAR PERFORMER OF THE MONTH — PRIYA SHARMA',
-              details: 'In grateful recognition of your dedication, leadership, and outstanding client support. Thank you for making us proud!',
-              style: 'Royal Gold & Navy Certificate / Appreciation Poster',
-              ratio: '4:5'
+              cardCategory: 'Certificate of Appreciation',
+              style: 'Royal Navy & Gold Appreciation Certificate',
+              headline: 'Star Performer Award — Rahul Verma',
+              details: 'In heartfelt appreciation of your dedication, leadership, and outstanding customer support this quarter. Proud to have you on our team!'
             }
           },
           {
-            label: '💐 Mentor / Teacher Thank You',
+            label: 'Teacher / Mentor Thanks',
             values: {
               cardCategory: 'Thank You & Gratitude Card',
-              headline: 'HEARTFELT THANK YOU, VERMA SIR!',
-              details: 'Thank you for your constant guidance, patience, and inspiration throughout our journey. Grateful always!',
-              style: 'Elegant Pastel Watercolor Greeting Card',
-              ratio: '1:1'
+              style: 'Emerald & Gold Pastel Gratitude Card',
+              headline: 'Thank You, Dr. Meera Sharma 🙏',
+              details: 'Your guidance, patience, and encouragement have inspired us every single day. Grateful for your mentorship!'
             }
           }
         ],
         fields: [
-          {
-            id: 'cardCategory',
-            label: 'Card / Poster Type',
-            type: 'select',
-            options: [
-              'Birthday Greeting Card',
-              'Employee / Team Appreciation Poster',
-              'Thank You & Gratitude Card',
-              'Work Anniversary / Milestone Poster',
-              'Customer Appreciation Card'
-            ]
-          },
-          {
-            id: 'headline',
-            label: 'Recipient Name & Card Headline',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., HAPPY BIRTHDAY ROHAN! or THANK YOU ANITA!'
-          },
-          {
-            id: 'details',
-            label: 'Message & Sender Name / Company',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Wishing you endless joy and success! From everyone at Sharma Associates.'
-          },
-          {
-            id: 'style',
-            label: 'Card Theme & Look',
-            type: 'select',
-            options: [
-              'Warm Celebration Floral & Gold Card',
-              'Royal Gold & Navy Certificate / Appreciation Poster',
-              'Elegant Pastel Watercolor Greeting Card',
-              'Fun Colorful Balloons & Confetti Birthday Card',
-              'Minimalist Modern Typography Card'
-            ]
-          },
-          {
-            id: 'ratio',
-            label: 'Card Format',
-            type: 'select',
-            options: ['1:1', '4:5', '9:16', '16:9']
-          }
-        ]
-      },
-      {
-        id: 'sales_purchase_enquiry',
-        category: 'office_sales',
-        icon: '📦',
-        shortTitle: 'Sales & Purchase Enquiry',
-        shortDesc: 'RFQ, quotations & PO follow-ups',
-        title: 'Sales & Purchase Enquiry (RFQ / Quotation) Writer',
-        subtitle: 'Draft clear B2B purchase enquiries, vendor quotations, rate negotiations & WhatsApp follow-ups',
-        presets: [
-          {
-            label: '🛒 Purchase Enquiry (RFQ)',
-            values: {
-              enquiryType: 'Purchase Enquiry / Request for Quotation (RFQ)',
-              itemsAndQty: '50 Office Ergonomic Chairs, 15 Workstation Desks (4x2 ft), and 10 Steel Filing Cabinets',
-              termsAndTimeline: 'Delivery needed within 10 days at Noida Sector 62. Please share best bulk rate, GST breakup, warranty, and payment terms.',
-              companyInfo: 'Procurement Team, BrightTech Solutions Pvt Ltd'
-            }
-          },
-          {
-            label: '💰 Sales Quotation Reply',
-            values: {
-              enquiryType: 'Sales Quotation / Commercial Proposal Reply',
-              itemsAndQty: '500 Printed Corrugated Packaging Boxes (12x10x8 inch, 5-ply) @ ₹38/unit + 18% GST',
-              termsAndTimeline: 'Dispatch within 4 working days of PO. Free delivery within Delhi NCR. 50% advance, 50% on delivery.',
-              companyInfo: 'Rajesh Kumar, Sales Manager — PackWell Industries'
-            }
-          }
-        ],
-        fields: [
-          {
-            id: 'enquiryType',
-            label: 'Enquiry / Document Type',
-            type: 'select',
-            options: [
-              'Purchase Enquiry / Request for Quotation (RFQ)',
-              'Sales Quotation / Commercial Proposal Reply',
-              'Bulk Rate Negotiation / Revised Quote Request',
-              'Purchase Order (PO) Dispatch & Delivery Follow-Up'
-            ]
-          },
-          {
-            id: 'itemsAndQty',
-            label: 'Items, Specifications & Quantities',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., 200 units of LED Tube Lights (20W Cool White) or Custom Printed T-Shirts'
-          },
-          {
-            id: 'termsAndTimeline',
-            label: 'Delivery Location, Timeline & Payment Terms',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Need quotation by tomorrow 5 PM; delivery to Pune warehouse within 7 days.'
-          },
-          {
-            id: 'companyInfo',
-            label: 'Your Name, Role & Company',
-            type: 'text',
-            placeholder: 'e.g., Amit Verma, Purchase Manager, Metro Traders'
-          }
-        ]
-      },
-      {
-        id: 'office_email',
-        category: 'office_sales',
-        icon: '✉️',
-        shortTitle: 'Office & Client Email',
-        shortDesc: 'Follow-ups, proposals & escalations',
-        title: 'Professional Office & Business Email Writer',
-        subtitle: 'Turn rough points into polished corporate emails with subject lines and clear bullet points',
-        presets: [
-          {
-            label: '🤝 Client Proposal Follow-Up',
-            values: {
-              emailPurpose: 'Client Follow-Up / Proposal Reminder',
-              recipient: 'Mr. Sandeep Mehta (Client)',
-              keyPoints: 'Following up on the website redesign quotation sent on Tuesday. Ask if they need any clarification or a quick 10-minute call tomorrow at 3 PM.',
-              tone: 'Polite & Relationship-Building'
-            }
-          },
-          {
-            label: '💳 Payment / Invoice Reminder',
-            values: {
-              emailPurpose: 'Polite Payment / Invoice Reminder',
-              recipient: 'Accounts Team, Zenith Retail',
-              keyPoints: 'Invoice #INV-2026-114 for ₹48,500 was due on 5th of this month. Request payment confirmation or UTR details at the earliest.',
-              tone: 'Formal & Direct'
-            }
-          }
-        ],
-        fields: [
-          {
-            id: 'emailPurpose',
-            label: 'Email Purpose',
-            type: 'select',
-            options: [
-              'Client Follow-Up / Proposal Reminder',
-              'Polite Payment / Invoice Reminder',
-              'Introduction & Business Partnership Pitch',
-              'Internal Team / Manager Status Update',
-              'Delay Apology & Revised Timeline Notice'
-            ]
-          },
-          {
-            id: 'recipient',
-            label: 'Recipient Name / Team',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., HR Manager / Mr. Kapoor / Accounts Department'
-          },
-          {
-            id: 'keyPoints',
-            label: 'Key Points to Cover (Rough Notes)',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Share Q3 sales report attached, highlight 18% growth, request approval for next month marketing budget.'
-          },
-          {
-            id: 'tone',
-            label: 'Email Tone',
-            type: 'select',
-            options: [
-              'Polite & Relationship-Building',
-              'Formal & Direct',
-              'Crisp & Executive',
-              'Urgent Escalation'
-            ]
-          }
-        ]
-      },
-      {
-        id: 'meeting_minutes_memo',
-        category: 'office_sales',
-        icon: '🗒️',
-        shortTitle: 'Meeting Minutes & Memo',
-        shortDesc: 'MOM action items, circulars & SOPs',
-        title: 'Meeting Minutes (MOM), Office Memo & SOP Builder',
-        subtitle: 'Convert rough meeting notes into structured Minutes of Meeting, staff circulars, or SOP checklists',
-        presets: [
-          {
-            label: '📋 Weekly Sales MOM',
-            values: {
-              docType: 'Minutes of Meeting (MOM) with Action Items',
-              topic: 'Weekly Sales & Inventory Review — Dec Week 2',
-              notes: 'Attendees: Rahul, Sneha, Vikram. Festive stock clearance target 80% by Sunday. Sneha to send WhatsApp broadcast today. Vikram to follow up with 3 pending distributors by Wednesday.',
-              owner: 'Operations Lead'
-            }
-          }
-        ],
-        fields: [
-          {
-            id: 'docType',
-            label: 'Document Format',
-            type: 'select',
-            options: [
-              'Minutes of Meeting (MOM) with Action Items',
-              'Internal Office Circular / Staff Memo',
-              'Store / Office Standard Operating Procedure (SOP)'
-            ]
-          },
-          {
-            id: 'topic',
-            label: 'Meeting Title / Policy Subject',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Monthly Client Review Meeting or Revised Office Attendance Policy'
-          },
-          {
-            id: 'notes',
-            label: 'Rough Discussion Points, Decisions & Deadlines',
-            type: 'textarea',
-            required: true,
-            placeholder: 'Paste your quick bullet points, names, and deadlines here...'
-          },
-          {
-            id: 'owner',
-            label: 'Issued By / Department',
-            type: 'text',
-            placeholder: 'e.g., Admin & HR Department'
-          }
-        ]
-      },
-      {
-        id: 'product_description',
-        category: 'shop_marketing',
-        icon: '🛍️',
-        badge: 'TEXT + IMAGE',
-        shortTitle: 'Product Description',
-        shortDesc: 'Catalog copy + product promo card',
-        title: 'Product Description & Catalog Card Generator',
-        subtitle: 'Create high-converting descriptions & a ready-to-share product promo graphic for WhatsApp & Instagram',
-        supportsImage: true,
-        defaultIncludeImage: true,
-        visualPromptHint: 'Clean e-commerce product promotional card showcasing the product with price badge and key highlights',
-        presets: [
-          {
-            label: '👗 Cotton Kurti Set',
-            values: {
-              productName: 'Jaipuri Pure Cotton Floral Kurti with Dupatta',
-              features: '100% breathable soft cotton, hand-block floral print, sizes S to XXL, fast colors, comfortable all-day wear',
-              priceOffer: '₹799 (MRP ₹1,499) — Free Shipping + COD Available'
-            }
-          }
-        ],
-        fields: [
-          {
-            id: 'productName',
-            label: 'Product Name',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Stainless Steel Insulated Water Bottle 1L'
-          },
-          {
-            id: 'features',
-            label: 'Key Features, Material & Sizes',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Keeps water cold 24 hrs, leak-proof lid, BPA-free, available in Black, Blue & Silver'
-          },
-          {
-            id: 'priceOffer',
-            label: 'Price, Offer & Delivery Info',
-            type: 'text',
-            placeholder: 'e.g., ₹499 only | Same-day local delivery'
-          }
-        ]
-      },
-      {
-        id: 'eoss_sale',
-        category: 'shop_marketing',
-        icon: '🏷️',
-        badge: 'TEXT + POSTER',
-        shortTitle: 'End of Season Sale',
-        shortDesc: 'Clearance copy + sale banner',
-        title: 'End of Season Sale (EOSS) Broadcast & Banner',
-        subtitle: 'Write urgent clearance sale WhatsApp messages plus a bold End of Season Sale banner graphic',
-        supportsImage: true,
-        defaultIncludeImage: true,
-        visualPromptHint: 'Bold red and gold retail End of Season Sale promotional banner with clear discount typography',
-        presets: [
-          {
-            label: '🔥 Flat 50% Clearance',
-            values: {
-              shopName: 'Trends Footwear & Bags, Lajpat Nagar',
-              discountDetails: 'Flat 50% OFF on Men & Women Shoes, Handbags & Travel Trolleys. Buy 2 Get 1 Extra Free!',
-              validity: 'Last 3 Days — Ends Sunday 9 PM'
-            }
-          }
-        ],
-        fields: [
-          {
-            id: 'shopName',
-            label: 'Shop / Brand Name & Location',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Royal Garments, MG Road'
-          },
-          {
-            id: 'discountDetails',
-            label: 'Sale Offer & Categories Included',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Up to 60% off on winter jackets, sweaters & kids wear'
-          },
-          {
-            id: 'validity',
-            label: 'Last Date / Urgency Line',
-            type: 'text',
-            placeholder: 'e.g., Valid till stocks last / Ends this Sunday'
-          }
-        ]
-      },
-      {
-        id: 'marketing_ideas',
-        category: 'shop_marketing',
-        icon: '📈',
-        shortTitle: 'Marketing Ideas',
-        shortDesc: '5 local growth ideas & 7-day plan',
-        title: 'Local Shop & Business Marketing Plan',
-        subtitle: 'Get 5 low-budget customer attraction ideas and a ready 7-day WhatsApp/Instagram posting schedule',
-        presets: [
-          {
-            label: '☕ Cafe / Cloud Kitchen',
-            values: {
-              businessType: 'Neighborhood Cafe & Evening Snacks Cloud Kitchen',
-              targetAudience: 'College students, office workers & families within 3 km',
-              budgetGoal: '₹2,000 budget — get 50 new repeat orders this week'
-            }
-          }
-        ],
-        fields: [
-          {
-            id: 'businessType',
-            label: 'Your Business / Shop Type',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Salon & Beauty Parlour, Coaching Centre, Kirana Store'
-          },
-          {
-            id: 'targetAudience',
-            label: 'Target Customers & Area',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Families & working professionals in Indiranagar'
-          },
-          {
-            id: 'budgetGoal',
-            label: 'Budget & Main Goal',
-            type: 'text',
-            placeholder: 'e.g., Low budget, increase weekend footfall'
-          }
+          { id: 'cardCategory', label: 'Card / Poster Type', type: 'select', options: ['Birthday Greeting Card', 'Certificate of Appreciation', 'Thank You & Gratitude Card', 'Work Anniversary Card', 'Customer Appreciation Poster'] },
+          { id: 'style', label: 'Card Design Style', type: 'select', options: ['Warm Celebration Floral & Pink Confetti Card', 'Royal Navy & Gold Appreciation Certificate', 'Emerald & Gold Pastel Gratitude Card'] },
+          { id: 'headline', label: 'Recipient Name & Card Title', type: 'text', placeholder: 'e.g., Happy Birthday, Rohan! / Star Employee Award', required: true },
+          { id: 'details', label: 'Personal Message & Sender Name', type: 'textarea', placeholder: 'e.g., Wishing you success & happiness — From Sharma Associates', required: true }
         ]
       },
       {
         id: 'festive_offers',
-        category: 'shop_marketing',
+        category: 'posters_cards',
         icon: '🪔',
-        badge: 'TEXT + CARD',
         shortTitle: 'Sales & Festive Offers',
-        shortDesc: 'Deals, combos + festive poster',
-        title: 'Festive & Combo Offer Creator',
-        subtitle: 'Create irresistible BOGO combos, festive hampers, and a matching festive offer card',
+        shortDesc: 'Diwali, Eid, Holi & weekend combos',
+        title: 'Sales & Festive Offer Generator',
+        subtitle: 'Create festive WhatsApp broadcasts, combo deals & promotional offer cards',
+        badge: 'TEXT + CARD',
         supportsImage: true,
-        defaultIncludeImage: true,
-        visualPromptHint: 'Vibrant Indian festive offer greeting & combo promotion poster with warm lights and celebratory design',
+        visualPromptHint: 'Design a festive Indian promotional offer card with warm celebratory colors and clear typography',
         presets: [
           {
-            label: '🎁 Festive Gift Combo',
+            label: 'Festive Combo Deal',
             values: {
-              occasion: 'Wedding & Festive Season',
-              offerDetails: 'Dry Fruit & Mithai Luxury Hamper at ₹999 (Save ₹300) + Free Personalized Greeting Card on orders above ₹1,500',
-              callToAction: 'Reply YES on WhatsApp to book your box'
+              occasion: 'Diwali / Festive Dhamaka',
+              shopName: 'Royal Electronics & Appliances',
+              offerDetails: 'Buy Any Smart TV & Get Soundbar Worth ₹4,999 FREE + Zero Down Payment EMI',
+              validity: 'Valid till Sunday • Call 98765-43210'
+            }
+          },
+          {
+            label: 'Salon Weekend Offer',
+            values: {
+              occasion: 'Weekend Glow Package',
+              shopName: 'Aura Unisex Salon & Spa',
+              offerDetails: 'Facial + Hair Spa + Manicure Combo at just ₹999 (MRP ₹2,400)',
+              validity: 'Fri–Sun Only • Prior Appointment Recommended'
             }
           }
         ],
         fields: [
+          { id: 'occasion', label: 'Festival / Offer Occasion', type: 'text', placeholder: 'e.g., Diwali Dhamaka, Weekend Combo, Anniversary Sale', required: true },
+          { id: 'shopName', label: 'Shop / Brand Name', type: 'text', placeholder: 'e.g., Gupta Sweets & Namkeen', required: true },
+          { id: 'offerDetails', label: 'Combo / Discount Details', type: 'textarea', placeholder: 'e.g., Buy 2 Get 1 Free on all gift hampers', required: true },
+          { id: 'validity', label: 'Validity & Contact / Address', type: 'text', placeholder: 'e.g., Valid till 25th • Free home delivery within 5 km' }
+        ]
+      },
+      {
+        id: 'product_description',
+        category: 'shop_sales',
+        icon: '🛍️',
+        shortTitle: 'Product Description',
+        shortDesc: 'Catalog copy, Amazon/Meesho & WhatsApp',
+        title: 'Product Description & Promo Card Generator',
+        subtitle: 'Turn basic product specs into persuasive catalog copy, WhatsApp captions & a product card',
+        badge: 'TEXT + IMAGE',
+        supportsImage: true,
+        visualPromptHint: 'Design a clean, modern e-commerce product showcase card highlighting key features and price',
+        presets: [
           {
-            id: 'occasion',
-            label: 'Festival / Occasion',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Diwali, New Year, Wedding Season, Weekend Bonanza'
+            label: 'Cotton Kurti Set',
+            values: {
+              productName: 'Jaipuri Pure Cotton Floral Kurti with Pant & Dupatta',
+              features: '100% breathable Mulmul cotton, hand-block print, pockets included, Sizes M to 3XL, colorfast wash',
+              priceOffer: '₹899 only (Free Shipping • COD Available)'
+            }
           },
           {
-            id: 'offerDetails',
-            label: 'Combo / Deal Details',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Buy 1 Get 1 Free on all pizzas every Wednesday'
-          },
-          {
-            id: 'callToAction',
-            label: 'How Customers Should Order',
-            type: 'text',
-            placeholder: 'e.g., Call/WhatsApp 98XXXXXXXX or visit store'
+            label: 'Cold-Pressed Oil',
+            values: {
+              productName: '100% Wood-Pressed Groundnut Cooking Oil (5L Jar)',
+              features: 'Chemical-free, unrefined, rich aroma, lab-tested purity, ideal for daily Indian cooking',
+              priceOffer: '₹1,150 per 5L Jar • Subscribe & Save 10%'
+            }
           }
+        ],
+        fields: [
+          { id: 'productName', label: 'Product Name', type: 'text', placeholder: 'e.g., Jaipuri Pure Cotton Kurti Set', required: true },
+          { id: 'features', label: 'Key Features / Material / Sizes', type: 'textarea', placeholder: 'e.g., 100% cotton, lightweight, sizes S–XXL, machine washable', required: true },
+          { id: 'priceOffer', label: 'Price / Delivery / Order CTA', type: 'text', placeholder: 'e.g., ₹799 • DM or WhatsApp to order' }
+        ]
+      },
+      {
+        id: 'eoss_sale',
+        category: 'shop_sales',
+        icon: '🏷️',
+        shortTitle: 'End of Season Sale',
+        shortDesc: 'Clearance broadcasts & store standees',
+        title: 'End of Season Sale (EOSS) Generator',
+        subtitle: 'High-urgency stock clearance messages for WhatsApp groups, SMS & store posters',
+        badge: 'TEXT + POSTER',
+        supportsImage: true,
+        visualPromptHint: 'Design a high-impact red and yellow End of Season Sale clearance banner',
+        presets: [
+          {
+            label: 'Flat 50% Clearance',
+            values: {
+              shopName: 'Metro Footwear & Bags',
+              discountDetails: 'Flat 50% OFF on Men’s & Women’s Sneakers, Sandals & Handbags — Last 3 Days of Stock Clearance!',
+              callToAction: 'Visit Lajpat Nagar Store Today • Open 10 AM – 9:30 PM'
+            }
+          }
+        ],
+        fields: [
+          { id: 'shopName', label: 'Store / Brand Name', type: 'text', placeholder: 'e.g., Metro Footwear & Bags', required: true },
+          { id: 'discountDetails', label: 'Discount & Clearance Items', type: 'textarea', placeholder: 'e.g., Up to 60% off on winter jackets & sweaters', required: true },
+          { id: 'callToAction', label: 'Store Timings / Location / CTA', type: 'text', placeholder: 'e.g., Hurry! Limited stock • Main Road Branch' }
+        ]
+      },
+      {
+        id: 'marketing_ideas',
+        category: 'shop_sales',
+        icon: '📈',
+        shortTitle: 'Marketing Ideas',
+        shortDesc: '5 local growth ideas & 7-day plan',
+        title: 'Local Business Marketing Planner',
+        subtitle: 'Get 5 practical, low-budget customer attraction ideas and a 7-day WhatsApp/Instagram plan',
+        presets: [
+          {
+            label: 'Bakery & Cafe',
+            values: {
+              businessType: 'Neighborhood Bakery & Custom Cake Shop',
+              targetAudience: 'Families, college students & birthday planners within 5 km',
+              budgetGoal: 'Low budget (₹1,000) — increase weekend cake orders by 30%'
+            }
+          }
+        ],
+        fields: [
+          { id: 'businessType', label: 'Your Business / Shop Type', type: 'text', placeholder: 'e.g., Dental Clinic, Gym, Kirana Store, Boutique', required: true },
+          { id: 'targetAudience', label: 'Target Customers & Area', type: 'text', placeholder: 'e.g., Working professionals & families in South Delhi', required: true },
+          { id: 'budgetGoal', label: 'Goal & Budget', type: 'text', placeholder: 'e.g., Bring 25 new walk-in customers this week' }
+        ]
+      },
+      {
+        id: 'sales_purchase_enquiry',
+        category: 'office_comms',
+        icon: '🤝',
+        shortTitle: 'Sales & Purchase Enquiry',
+        shortDesc: 'RFQ, vendor quotes & PO follow-ups',
+        title: 'Sales & Purchase Enquiry (RFQ / Quotation) Writer',
+        subtitle: 'Draft formal B2B purchase enquiries, vendor quotations, rate negotiations & WhatsApp follow-ups',
+        badge: 'OFFICE & B2B',
+        presets: [
+          {
+            label: 'Purchase Enquiry (RFQ)',
+            values: {
+              enquiryType: 'Purchase Enquiry / Request for Quotation (RFQ)',
+              itemsAndQty: '500 Nos. Corrugated Packaging Boxes (14x10x8 inch, 5-Ply) & 100 Rolls BOPP Packing Tape',
+              termsAndTimeline: 'Delivery within 7 days to Okhla Phase-II, Delhi • Quote best bulk rate with GST & transport',
+              companyInfo: 'Procurement Dept, Apex Foods Pvt Ltd'
+            }
+          },
+          {
+            label: 'Sales Quotation Reply',
+            values: {
+              enquiryType: 'Sales Quotation / Offer Reply to Client',
+              itemsAndQty: '25 Units Ergonomic Office Mesh Chairs @ ₹4,200/unit + 18% GST',
+              termsAndTimeline: 'Free delivery & installation within 3 working days • 2-Year Warranty • 50% advance, 50% on delivery',
+              companyInfo: 'Vikram Singh, Corporate Sales — ComfortSpace Furniture'
+            }
+          }
+        ],
+        fields: [
+          { id: 'enquiryType', label: 'Document Type', type: 'select', options: ['Purchase Enquiry / Request for Quotation (RFQ)', 'Sales Quotation / Offer Reply to Client', 'Purchase Order (PO) Follow-up', 'Bulk Rate Negotiation Mail'] },
+          { id: 'itemsAndQty', label: 'Items, Specifications & Quantity', type: 'textarea', placeholder: 'e.g., 200 Nos. A4 Copier Paper Reams (75 GSM)', required: true },
+          { id: 'termsAndTimeline', label: 'Delivery Location, Timeline & Payment Terms', type: 'textarea', placeholder: 'e.g., Delivery by Friday at Noida Sec-62 • Share GST invoice & payment terms', required: true },
+          { id: 'companyInfo', label: 'Your Name, Designation & Company', type: 'text', placeholder: 'e.g., Amit Sharma, Purchase Manager — ZenTech Industries' }
+        ]
+      },
+      {
+        id: 'office_email',
+        category: 'office_comms',
+        icon: '✉️',
+        shortTitle: 'Office & Client Email',
+        shortDesc: 'Follow-ups, proposals & escalations',
+        title: 'Professional Office & Business Email Writer',
+        subtitle: 'Write crisp, polite corporate emails with clear subject lines and structured bullet points',
+        badge: 'OFFICE & B2B',
+        presets: [
+          {
+            label: 'Payment Reminder',
+            values: {
+              recipient: 'Accounts Team, Sunrise Traders',
+              emailPurpose: 'Polite Payment Follow-up for Overdue Invoice',
+              tone: 'Polite & Professional',
+              keyPoints: 'Invoice #INV-2026-114 for ₹48,500 was due on 5th of this month. Requesting confirmation of NEFT/RTGS release date.'
+            }
+          },
+          {
+            label: 'Client Proposal Follow-up',
+            values: {
+              recipient: 'Ms. Neha Kapoor, Marketing Head',
+              emailPurpose: 'Follow-up on Submitted Project Proposal',
+              tone: 'Warm & Relationship-Building',
+              keyPoints: 'Checking in on the digital campaign proposal sent on Tuesday. Happy to jump on a 10-minute call tomorrow at 11 AM or 4 PM.'
+            }
+          }
+        ],
+        fields: [
+          { id: 'recipient', label: 'Recipient Name / Team', type: 'text', placeholder: 'e.g., Mr. Rajesh Verma / HR Department', required: true },
+          { id: 'emailPurpose', label: 'Purpose of Email', type: 'text', placeholder: 'e.g., Project status update, Invoice follow-up, Meeting request', required: true },
+          { id: 'tone', label: 'Email Tone', type: 'select', options: ['Polite & Professional', 'Formal & Direct', 'Warm & Relationship-Building', 'Firm / Urgent Escalation'] },
+          { id: 'keyPoints', label: 'Key Points / Dates / Amounts', type: 'textarea', placeholder: 'e.g., Share the points you want covered in the email', required: true }
+        ]
+      },
+      {
+        id: 'meeting_minutes_memo',
+        category: 'office_comms',
+        icon: '📋',
+        shortTitle: 'Meeting Minutes & Memo',
+        shortDesc: 'MOM action items, circulars & SOPs',
+        title: 'Meeting Minutes (MOM), Office Memo & SOP Builder',
+        subtitle: 'Turn rough meeting notes into structured MOMs with action owners, internal circulars, or SOP checklists',
+        badge: 'OFFICE & B2B',
+        presets: [
+          {
+            label: 'Weekly Team MOM',
+            values: {
+              docFormat: 'Minutes of Meeting (MOM) with Action Items',
+              titleOrTopic: 'Weekly Sales & Dispatch Review — Monday 10:30 AM',
+              rawNotes: 'Attendees: Ravi, Priya, Karan. Ravi will clear pending 15 orders by Wednesday. Priya to finalize festive brochure by Thursday. Karan to check courier partner rates.'
+            }
+          }
+        ],
+        fields: [
+          { id: 'docFormat', label: 'Document Format', type: 'select', options: ['Minutes of Meeting (MOM) with Action Items', 'Internal Office Circular / Staff Memo', 'Standard Operating Procedure (SOP) Checklist'] },
+          { id: 'titleOrTopic', label: 'Meeting / Circular Title & Date', type: 'text', placeholder: 'e.g., Monthly Operations Review — 12 Dec', required: true },
+          { id: 'rawNotes', label: 'Rough Notes / Action Points / Rules', type: 'textarea', placeholder: 'e.g., Paste rough bullet notes, names, and deadlines', required: true }
         ]
       },
       {
         id: 'customer_notice',
-        category: 'daily_students',
+        category: 'office_comms',
         icon: '📢',
-        badge: 'TEXT + NOTICE',
         shortTitle: 'Customer & Public Notice',
-        shortDesc: 'Timings, alerts + printable notice',
-        title: 'Customer, Clinic & Society Notice Generator',
-        subtitle: 'Write clear holiday announcements, timing updates, and a clean printable notice graphic for WhatsApp or door display',
+        shortDesc: 'Timings, holidays, clinics & societies',
+        title: 'Customer & Public Notice Generator',
+        subtitle: 'Create clear announcements for store holidays, revised timings, clinics, offices, or housing societies',
+        badge: 'TEXT + NOTICE',
         supportsImage: true,
-        defaultIncludeImage: false,
-        visualPromptHint: 'Clean, structured official public notice poster with bold header, clear timings/dates, and neat border',
+        visualPromptHint: 'Design a clean, authoritative printed public notice board poster with crisp readable text',
         presets: [
           {
-            label: '🏥 Clinic Holiday Notice',
+            label: 'Holiday / Timing Notice',
             values: {
-              issuer: 'Dr. Sharma Dental & Skin Clinic',
-              announcement: 'Clinic will remain closed on Friday, 18th Dec due to a medical conference. Regular OPD resumes Saturday at 10:00 AM.',
-              emergencyContact: 'For urgent dental queries, WhatsApp +91-98111-22334'
+              issuer: 'Dr. Kapoor’s Dental & Skin Clinic',
+              announcement: 'Clinic will remain closed on Sunday for annual maintenance. Regular OPD timings (10 AM – 8 PM) resume Monday.',
+              emergencyContact: 'For urgent dental emergencies, WhatsApp: 98100-XXXXX'
             }
           }
         ],
         fields: [
-          {
-            id: 'issuer',
-            label: 'Shop / Clinic / Organization Name',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Sunrise Apartments RWA / Metro Diagnostics'
-          },
-          {
-            id: 'announcement',
-            label: 'Notice Details, Dates & Timings',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Water tank cleaning tomorrow from 10 AM to 2 PM. Please store water in advance.'
-          },
-          {
-            id: 'emergencyContact',
-            label: 'Helpline / Contact Info (Optional)',
-            type: 'text',
-            placeholder: 'e.g., Security Desk: 98XXXXXXXX'
-          }
+          { id: 'issuer', label: 'Shop / Clinic / Office / Society Name', type: 'text', placeholder: 'e.g., Greenview Apartments RWA / City Diagnostic Lab', required: true },
+          { id: 'announcement', label: 'Notice Details (Dates, Timings, Reason)', type: 'textarea', placeholder: 'e.g., Water supply maintenance tomorrow from 10 AM to 2 PM', required: true },
+          { id: 'emergencyContact', label: 'Helpdesk / Contact Number (Optional)', type: 'text', placeholder: 'e.g., Contact Office Desk: 98111-XXXXX' }
         ]
       },
       {
         id: 'leave_application',
-        category: 'daily_students',
+        category: 'office_comms',
         icon: '📝',
         shortTitle: 'Leave & Application',
-        shortDesc: 'Office/school email & WhatsApp',
+        shortDesc: 'Office, school, bank & formal letters',
         title: 'Leave & Formal Application Writer',
-        subtitle: 'Generate polite leave emails, school/college applications, and short WhatsApp messages for your manager',
+        subtitle: 'Generate formal leave letters, school applications, or request letters in seconds',
         presets: [
           {
-            label: '🤒 Sick Leave (Office)',
+            label: 'Office Sick Leave',
             values: {
-              applicantType: 'Office Employee (Email + Short WhatsApp)',
-              recipient: 'Reporting Manager / HR',
-              reasonAndDates: 'Down with viral fever and doctor advised rest for 2 days (14th & 15th Dec). Will check urgent messages if needed.',
-              handover: 'Rohit is covering my urgent client calls'
+              recipientTitle: 'The HR Manager / Reporting Manager',
+              applicantDetails: 'Sneha Nair, Senior Executive (Emp ID: 408)',
+              reasonAndDates: 'Sick leave for 2 days (14th & 15th Dec) due to viral fever. Handover shared with Rohan.'
             }
           }
         ],
         fields: [
-          {
-            id: 'applicantType',
-            label: 'Application Type',
-            type: 'select',
-            options: [
-              'Office Employee (Email + Short WhatsApp)',
-              'School / College Student Leave Application',
-              'Bonafide / Certificate Request Letter'
-            ]
-          },
-          {
-            id: 'recipient',
-            label: 'To Whom (Manager / Principal / HR)',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Mr. Rajesh Nair, Team Lead'
-          },
-          {
-            id: 'reasonAndDates',
-            label: 'Reason & Leave Dates',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Attending cousin wedding in Jaipur from 20th to 22nd Dec'
-          },
-          {
-            id: 'handover',
-            label: 'Work Handover / Roll No. (Optional)',
-            type: 'text',
-            placeholder: 'e.g., Class 10-B, Roll No. 24'
-          }
+          { id: 'recipientTitle', label: 'To (Manager / Principal / Authority)', type: 'text', placeholder: 'e.g., The Principal, DPS / The HR Manager', required: true },
+          { id: 'applicantDetails', label: 'Your Name & Role / Class', type: 'text', placeholder: 'e.g., Aarav Sharma, Class 10-B', required: true },
+          { id: 'reasonAndDates', label: 'Reason & Dates', type: 'textarea', placeholder: 'e.g., Requesting 3 days leave from 18th to 20th for family wedding', required: true }
         ]
       },
       {
         id: 'complaint_refund',
-        category: 'daily_students',
+        category: 'office_comms',
         icon: '🛡️',
         shortTitle: 'Complaint & Refund',
-        shortDesc: 'Bank, UPI & delivery escalations',
+        shortDesc: 'UPI, bank, delivery & consumer disputes',
         title: 'Complaint, Refund & Escalation Letter',
-        subtitle: 'Write firm, clear escalation messages for failed UPI transactions, delayed deliveries, or defective items',
+        subtitle: 'Write firm, well-documented refund or grievance emails for failed UPI, delayed orders, or billing issues',
         presets: [
           {
-            label: '💸 Failed UPI / Bank Refund',
+            label: 'Failed UPI / Refund',
             values: {
-              companyName: 'HDFC Bank / Merchant Support',
-              issueDetails: 'Amount ₹3,450 debited via UPI on 11th Dec (Ref No: 434512987654) for an order that failed on merchant app. Refund not credited after 48 hours.',
-              resolutionWanted: 'Immediate reversal of ₹3,450 to my source bank account within 24 hours'
+              companyOrBank: 'Customer Grievance Officer — Online Store / Bank',
+              orderOrTxnId: 'Order #OD984512 | Amount: ₹2,499 | Paid via UPI on 10 Dec',
+              issueDetails: 'Order was cancelled by seller 5 days ago, but refund has not been credited yet. Requesting immediate refund within 48 hours.'
             }
           }
         ],
         fields: [
-          {
-            id: 'companyName',
-            label: 'Company / Bank / App Name',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Amazon India, SBI Bank, Zomato, BlueDart'
-          },
-          {
-            id: 'issueDetails',
-            label: 'Order / Transaction ID, Date & Problem',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Order #402-8812 delivered with damaged screen on 12 Dec...'
-          },
-          {
-            id: 'resolutionWanted',
-            label: 'Resolution Requested',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Full refund or immediate replacement within 3 days'
-          }
+          { id: 'companyOrBank', label: 'Company / Bank / Portal Name', type: 'text', placeholder: 'e.g., Flipkart / SBI Nodal Officer / Telecom Provider', required: true },
+          { id: 'orderOrTxnId', label: 'Order ID / Transaction Ref / Date / Amount', type: 'text', placeholder: 'e.g., Order #12345, ₹1,899 paid on 10 Dec', required: true },
+          { id: 'issueDetails', label: 'Problem & Resolution Expected', type: 'textarea', placeholder: 'e.g., Defective item delivered; requesting replacement or full refund', required: true }
         ]
       },
       {
         id: 'student_revision',
-        category: 'daily_students',
+        category: 'students_jobs',
         icon: '📚',
-        badge: 'NOTES + DIAGRAM',
         shortTitle: '5-Min Revision',
-        shortDesc: 'Chapter summary, Q&A + diagram',
-        title: '5-Minute Exam Revision, Q&A & Visual Diagram',
-        subtitle: 'Get a crisp chapter summary, verified answers, and an optional labeled concept diagram for quick revision',
+        shortDesc: 'Chapter summary, formulas & Q&A',
+        title: '5-Min Exam Revision & Diagram Helper',
+        subtitle: 'Get crisp chapter summaries, key formulas, verified exam Q&A, and a summary revision card',
+        badge: 'NOTES + DIAGRAM',
         supportsImage: true,
-        defaultIncludeImage: false,
-        visualPromptHint: 'Clean educational textbook-style labeled concept diagram and visual summary chart on a crisp white background',
+        visualPromptHint: 'Design a clean, structured educational study revision card summarizing key formulas and concepts',
         presets: [
           {
-            label: '⚡ Class 10 Ohm’s Law',
+            label: 'Class 10 Electricity',
             values: {
-              classSubject: 'Class 10 Science (Physics)',
-              topic: 'Ohm’s Law, Resistance, Series & Parallel Circuits',
-              examFocus: 'CBSE Board Exam 3-mark & 5-mark numericals + definitions'
+              classSubject: 'Class 10 Science (CBSE Physics)',
+              topic: 'Electricity — Ohm’s Law, Series & Parallel Resistors, Electric Power',
+              examFocus: 'Board exam numericals, SI units, and 3-mark conceptual questions'
+            }
+          },
+          {
+            label: 'Indian Polity Basics',
+            values: {
+              classSubject: 'UPSC / SSC General Studies',
+              topic: 'Fundamental Rights (Articles 12 to 35) & Writs',
+              examFocus: 'Quick revision table of Articles, key exceptions, and 5 practice MCQs with answers'
             }
           }
         ],
         fields: [
-          {
-            id: 'classSubject',
-            label: 'Class / Exam & Subject',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Class 12 Economics / SSC CGL / B.Com Accounting'
-          },
-          {
-            id: 'topic',
-            label: 'Chapter Name or Specific Topic',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., Photosynthesis light & dark reaction, or Quadratic Equations'
-          },
-          {
-            id: 'examFocus',
-            label: 'What to Focus On (Optional)',
-            type: 'text',
-            placeholder: 'e.g., Formulas, important dates, 5 MCQs with explanations'
-          }
+          { id: 'classSubject', label: 'Class / Exam & Subject', type: 'text', placeholder: 'e.g., Class 12 Chemistry / SSC CGL / B.Com', required: true },
+          { id: 'topic', label: 'Chapter or Topic Name', type: 'text', placeholder: 'e.g., Quadratic Equations / Photosynthesis / GST Basics', required: true },
+          { id: 'examFocus', label: 'What do you want to focus on? (Optional)', type: 'textarea', placeholder: 'e.g., Key formulas, 5 important questions with step-by-step answers' }
         ]
       },
       {
         id: 'resume_builder',
-        category: 'daily_students',
+        category: 'students_jobs',
         icon: '💼',
         shortTitle: 'Resume Builder',
-        shortDesc: 'Full A4 resume & HR pitch note',
-        title: 'ATS-Friendly Resume & HR Pitch Generator',
-        subtitle: 'Generate a clean A4 resume layout plus a short WhatsApp/Email message to send directly to HRs',
+        shortDesc: 'ATS resume & WhatsApp HR pitch',
+        title: 'ATS Resume & HR Pitch Note Builder',
+        subtitle: 'Generate a clean, structured one-page resume plus a short WhatsApp/email message to send to recruiters',
         presets: [
           {
-            label: '🧑‍💻 Sales / Operations Executive',
+            label: 'Fresher B.Com / Graduate',
             values: {
-              fullNameAndRole: 'Neha Verma — Senior Sales & Client Coordinator',
-              experienceSkills: '3 years in B2B sales, CRM management, Excel, client onboarding, achieved 125% quarterly targets',
-              educationAndLocation: 'B.Com Graduate (Delhi University) | Based in Gurugram | Immediate Joiner'
+              fullNameRole: 'Priya Verma — Accounts & Tally Executive (Fresher)',
+              skillsExp: 'B.Com Graduate (78%), Tally Prime, GST Filing, MS Excel (VLOOKUP, Pivot Tables), 2-month internship at CA firm',
+              contactContact: 'Delhi NCR • priya.verma@email.com • +91-98XXX-XXXXX'
             }
           }
         ],
         fields: [
-          {
-            id: 'fullNameAndRole',
-            label: 'Full Name & Target Job Role',
-            type: 'text',
-            required: true,
-            placeholder: 'e.g., Rohan Das — Accounts & Tally Executive'
-          },
-          {
-            id: 'experienceSkills',
-            label: 'Experience, Key Skills & Achievements',
-            type: 'textarea',
-            required: true,
-            placeholder: 'e.g., 2 years Tally Prime, GST filing, billing, MS Excel, inventory reconciliation'
-          },
-          {
-            id: 'educationAndLocation',
-            label: 'Education, City & Notice Period',
-            type: 'text',
-            placeholder: 'e.g., MBA Finance, Mumbai, 15 days notice period'
-          }
+          { id: 'fullNameRole', label: 'Your Full Name & Target Job Role', type: 'text', placeholder: 'e.g., Rohan Das — Sales & Operations Executive', required: true },
+          { id: 'skillsExp', label: 'Education, Experience & Key Skills', type: 'textarea', placeholder: 'e.g., 2 years retail store management, billing, Excel, Hindi & English', required: true },
+          { id: 'contactContact', label: 'City, Phone & Email', type: 'text', placeholder: 'e.g., Pune • 98XXX-XXXXX • name@email.com' }
         ]
       }
     ];
 
     // =========================================================================
-    // 2. STATE MANAGEMENT
+    // 2. APPLICATION STATE & STORAGE HELPERS
     // =========================================================================
-    const DAILY_FREE_LIMIT = 5;
-    const STORAGE_KEYS = {
-      lang: 'zp_lang_v2',
-      runs: 'zp_runs_v2',
-      pro: 'zp_pro_v2',
-      history: 'zp_history_v2'
-    };
-
-    function getTodayStamp() {
+    function getTodayKey() {
       return new Date().toISOString().slice(0, 10);
     }
 
     function loadDailyRuns() {
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.runs) || '{}');
-        if (raw.date === getTodayStamp()) return Number(raw.count) || 0;
-      } catch (_) {}
-      return 0;
+        return raw.date === getTodayKey() ? Number(raw.count || 0) : 0;
+      } catch (_) {
+        return 0;
+      }
     }
 
     function saveDailyRuns(count) {
-      localStorage.setItem(STORAGE_KEYS.runs, JSON.stringify({ date: getTodayStamp(), count }));
+      try {
+        localStorage.setItem(STORAGE_KEYS.runs, JSON.stringify({ date: getTodayKey(), count }));
+      } catch (_) {}
+    }
+
+    function loadHistory() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
     }
 
     const state = {
       lang: localStorage.getItem(STORAGE_KEYS.lang) || 'en',
       activeCategory: 'all',
-      activeToolId: 'ai_image_studio',
+      activeToolId: TOOLS[0].id,
       formValues: {},
       includeVisual: true,
       uploadedMedia: null,
-      runsUsedToday: loadDailyRuns(),
-      isPro: localStorage.getItem(STORAGE_KEYS.pro) === 'true',
       isGenerating: false,
       lastOutputText: '',
       lastImageUrl: '',
-      history: (() => {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEYS.history) || '[]');
-        } catch (_) {
-          return [];
-        }
-      })()
+      runsUsedToday: loadDailyRuns(),
+      isPro: localStorage.getItem(STORAGE_KEYS.pro) === 'true',
+      history: loadHistory()
     };
-
-    // =========================================================================
-    // 3. LANGUAGE, CREDITS & TOOL RENDERING
-    // =========================================================================
-    function getLanguageLabel(lang) {
-      if (lang === 'hi') return 'हिंदी';
-      if (lang === 'hinglish') return 'Hinglish';
-      return 'Simple English';
-    }
-
-    function setLanguage(lang) {
-      state.lang = lang;
-      localStorage.setItem(STORAGE_KEYS.lang, lang);
-      updateLanguageUI();
-    }
-
-    function updateLanguageUI() {
-      ['en', 'hi', 'hinglish'].forEach((code) => {
-        const active = state.lang === code;
-        const deskBtn = document.getElementById(`lang-btn-${code}`);
-        const mobBtn = document.getElementById(`m-lang-btn-${code}`);
-        [deskBtn, mobBtn].forEach((btn) => {
-          if (!btn) return;
-          btn.className = active
-            ? 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition flex-1 md:flex-initial'
-            : 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex-1 md:flex-initial';
-        });
-      });
-      const badge = document.getElementById('output-lang-badge');
-      if (badge) badge.textContent = getLanguageLabel(state.lang);
-    }
-
-    function updateCreditUI() {
-      const badge = document.getElementById('credit-badge');
-      const navBtn = document.getElementById('pro-nav-btn');
-      if (state.isPro) {
-        if (badge) {
-          badge.textContent = '✨ Unlimited Pro Active';
-          badge.className = 'text-xs font-bold px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200';
-        }
-        if (navBtn) navBtn.textContent = 'Pro Active';
-      } else {
-        const left = Math.max(0, DAILY_FREE_LIMIT - state.runsUsedToday);
-        if (badge) {
-          badge.textContent = `${left} Free Runs Left`;
-          badge.className = 'text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200';
-        }
-      }
-    }
-
-    function toggleVisualGeneration(enabled) {
-      state.includeVisual = Boolean(enabled);
-      const inner = document.getElementById('media-upload-inner');
-      const ratioSelect = document.getElementById('visual-ratio-select');
-      const tool = TOOLS.find((t) => t.id === state.activeToolId) || TOOLS[0];
-      if (inner) inner.classList.toggle('opacity-50', !state.includeVisual);
-      if (ratioSelect && !tool.isImageTool) {
-        ratioSelect.classList.toggle('hidden', !state.includeVisual);
-      }
-      if (!state.includeVisual) {
-        removeUploadedMedia();
-      }
-    }
-
-    function renderCategoryFilters() {
-      const container = document.getElementById('category-tabs');
-      const descEl = document.getElementById('category-description');
-      if (!container) return;
-
-      container.innerHTML = CATEGORIES.map((cat) => {
-        const count = cat.id === 'all' ? TOOLS.length : TOOLS.filter((t) => t.category === cat.id).length;
-        const isActive = state.activeCategory === cat.id;
-        return `
-          <button onclick="selectCategory('${cat.id}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition border ${
-              isActive
-                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-            }">
-            ${cat.label} (${count})
-          </button>
-        `;
-      }).join('');
-
-      const currentCat = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
-      if (descEl) descEl.textContent = currentCat.description;
-      renderToolGrid();
-    }
-
-    function selectCategory(catId) {
-      state.activeCategory = catId;
-      const visibleTools = catId === 'all' ? TOOLS : TOOLS.filter((t) => t.category === catId);
-      if (visibleTools.length && !visibleTools.some((t) => t.id === state.activeToolId)) {
-        selectTool(visibleTools[0].id);
-      } else {
-        renderCategoryFilters();
-      }
-    }
-
-    function renderToolGrid() {
-      const grid = document.getElementById('tool-grid');
-      if (!grid) return;
-
-      const visibleTools = state.activeCategory === 'all'
-        ? TOOLS
-        : TOOLS.filter((t) => t.category === state.activeCategory);
-
-      grid.innerHTML = visibleTools.map((tool) => {
-        const active = tool.id === state.activeToolId;
-        return `
-          <button onclick="selectTool('${tool.id}')"
-            class="text-left p-3 sm:p-3.5 rounded-2xl bg-white border border-slate-200/90 hover:border-indigo-300 transition flex flex-col justify-between relative ${
-              active ? 'tool-card-active' : ''
-            }">
-            <div class="flex items-center justify-between gap-1 mb-1.5">
-              <span class="text-xl sm:text-2xl">${tool.icon}</span>
-              ${
-                tool.badge
-                  ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-pink-600 text-white tracking-wide">${tool.badge}</span>`
-                  : ''
-              }
-            </div>
-            <div>
-              <div class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">${tool.shortTitle}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${tool.shortDesc}</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectTool(toolId) {
-      state.activeToolId = toolId;
-      const tool = TOOLS.find((t) => t.id === toolId) || TOOLS[0];
-
-      const nextValues = {};
-      tool.fields.forEach((f) => {
-        if (f.type === 'select' && f.options?.length) {
-          nextValues[f.id] = f.options[0];
-        } else {
-          nextValues[f.id] = '';
-        }
-      });
-      state.formValues = nextValues;
-
-      document.getElementById('active-tool-icon').textContent = tool.icon;
-      document.getElementById('active-tool-title').textContent = tool.title;
-      document.getElementById('active-tool-subtitle').textContent = tool.subtitle;
-
-      const presetBox = document.getElementById('preset-chips');
-      if (presetBox) {
-        presetBox.innerHTML = (tool.presets || []).map((preset, idx) => `
-          <button type="button" onclick="applyPreset(${idx})"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 transition">
-            ${preset.label}
-          </button>
-        `).join('');
-      }
-
-      const mediaSection = document.getElementById('media-upload-section');
-      const visualToggle = document.getElementById('include-visual-toggle');
-      const visualLabel = document.getElementById('visual-toggle-label');
-      const ratioSelect = document.getElementById('visual-ratio-select');
-
-      if (mediaSection) {
-        const canGenerateVisual = Boolean(tool.isImageTool || tool.supportsImage);
-        if (canGenerateVisual) {
-          mediaSection.classList.remove('hidden');
-          const shouldEnable = tool.isImageTool ? true : Boolean(tool.defaultIncludeImage);
-          state.includeVisual = shouldEnable;
-          if (visualToggle) {
-            visualToggle.checked = shouldEnable;
-            visualToggle.disabled = Boolean(tool.isImageTool);
-          }
-          if (visualLabel) {
-            visualLabel.textContent = tool.id === 'student_revision'
-              ? '📊 Generate Visual Concept Diagram'
-              : tool.id === 'customer_notice'
-              ? '🖼️ Generate Printable Notice Poster'
-              : '🖼️ Generate Matching Poster / Card Graphic';
-          }
-          if (ratioSelect) {
-            ratioSelect.value = state.formValues.ratio || '1:1';
-            ratioSelect.classList.toggle('hidden', Boolean(tool.isImageTool));
-          }
-          toggleVisualGeneration(shouldEnable);
-        } else {
-          state.includeVisual = false;
-          mediaSection.classList.add('hidden');
-          removeUploadedMedia();
-        }
-      }
-
-      renderFormFields(tool);
-      renderCategoryFilters();
-    }
-
-    function toggleVisualGeneration(enabled) {
-      state.includeVisual = Boolean(enabled);
-      const inner = document.getElementById('media-upload-inner');
-      const ratioSelect = document.getElementById('visual-ratio-select');
-      const tool = TOOLS.find((t) => t.id === state.activeToolId) || TOOLS[0];
-      if (inner) inner.classList.toggle('opacity-50', !state.includeVisual);
-      if (ratioSelect && !tool.isImageTool) {
-        ratioSelect.classList.toggle('hidden', !state.includeVisual);
-      }
-      if (!state.includeVisual) {
-        removeUploadedMedia();
-      }
-    }
-
-    function renderCategoryFilters() {
-      const container = document.getElementById('category-tabs');
-      const descEl = document.getElementById('category-description');
-      if (!container) return;
-
-      container.innerHTML = CATEGORIES.map((cat) => {
-        const count = cat.id === 'all' ? TOOLS.length : TOOLS.filter((t) => t.category === cat.id).length;
-        const isActive = state.activeCategory === cat.id;
-        return `
-          <button onclick="selectCategory('${cat.id}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold transition border ${
-              isActive
-                ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
-                : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50'
-            }">
-            ${cat.label} (${count})
-          </button>
-        `;
-      }).join('');
-
-      const currentCat = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
-      if (descEl) descEl.textContent = currentCat.description;
-      renderToolGrid();
-    }
-
-    function selectCategory(catId) {
-      state.activeCategory = catId;
-      const visibleTools = catId === 'all' ? TOOLS : TOOLS.filter((t) => t.category === catId);
-      if (visibleTools.length && !visibleTools.some((t) => t.id === state.activeToolId)) {
-        selectTool(visibleTools[0].id);
-      } else {
-        renderCategoryFilters();
-      }
-    }
-
-    function renderToolGrid() {
-      const grid = document.getElementById('tool-grid');
-      if (!grid) return;
-
-      const visibleTools = state.activeCategory === 'all'
-        ? TOOLS
-        : TOOLS.filter((t) => t.category === state.activeCategory);
-
-      grid.innerHTML = visibleTools.map((tool) => {
-        const active = tool.id === state.activeToolId;
-        return `
-          <button onclick="selectTool('${tool.id}')"
-            class="text-left p-3 sm:p-3.5 rounded-2xl bg-white border border-slate-200/90 hover:border-indigo-300 transition flex flex-col justify-between relative ${
-              active ? 'tool-card-active' : ''
-            }">
-            <div class="flex items-center justify-between gap-1 mb-1.5">
-              <span class="text-xl sm:text-2xl">${tool.icon}</span>
-              ${
-                tool.badge
-                  ? `<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md bg-gradient-to-r from-indigo-600 to-pink-600 text-white tracking-wide">${tool.badge}</span>`
-                  : ''
-              }
-            </div>
-            <div>
-              <div class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">${tool.shortTitle}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${tool.shortDesc}</div>
-            </div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectTool(toolId) {
-      state.activeToolId = toolId;
-      const tool = TOOLS.find((t) => t.id === toolId) || TOOLS[0];
-
-      // Initialize default select values cleanly
-      const nextValues = {};
-      tool.fields.forEach((f) => {
-        if (f.type === 'select' && f.options?.length) {
-          nextValues[f.id] = f.options[0];
-        } else {
-          nextValues[f.id] = '';
-        }
-      });
-      state.formValues = nextValues;
-
-      document.getElementById('active-tool-icon').textContent = tool.icon;
-      document.getElementById('active-tool-title').textContent = tool.title;
-      document.getElementById('active-tool-subtitle').textContent = tool.subtitle;
-
-      // Render Preset Chips
-      const presetBox = document.getElementById('preset-chips');
-      if (presetBox) {
-        presetBox.innerHTML = (tool.presets || []).map((preset, idx) => `
-          <button type="button" onclick="applyPreset(${idx})"
-            class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 transition">
-            ${preset.label}
-          </button>
-        `).join('');
-      }
-
-      // Show/Hide Photo Uploader for Poster & Card tools
-      const mediaSection = document.getElementById('media-upload-section');
-      if (mediaSection) {
-        if (tool.isImageTool) {
-          mediaSection.classList.remove('hidden');
-        } else {
-          mediaSection.classList.add('hidden');
-          removeUploadedMedia();
-        }
-      }
-
-      renderFormFields(tool);
-      renderCategoryFilters();
-    }
-
-    function renderFormFields(tool) {
-      const container = document.getElementById('dynamic-fields');
-      if (!container) return;
-
-      container.innerHTML = tool.fields.map((f) => {
-        const val = state.formValues[f.id] || '';
-        const reqStar = f.required ? '<span class="text-rose-500">*</span>' : '';
-        if (f.type === 'select') {
-          const opts = (f.options || []).map((opt) =>
-            `<option value="${escapeHtml(opt)}" ${val === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`
-          ).join('');
-          return `
-            <div>
-              <label for="field-${f.id}" class="block text-xs font-bold text-slate-700 mb-1">${f.label} ${reqStar}</label>
-              <select id="field-${f.id}" onchange="updateFieldValue('${f.id}', this.value)"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-indigo-500 transition">
-                ${opts}
-              </select>
-            </div>
-          `;
-        }
-        if (f.type === 'textarea') {
-          return `
-            <div>
-              <label for="field-${f.id}" class="block text-xs font-bold text-slate-700 mb-1">${f.label} ${reqStar}</label>
-              <textarea id="field-${f.id}" rows="3" oninput="updateFieldValue('${f.id}', this.value)"
-                placeholder="${escapeHtml(f.placeholder || '')}"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-indigo-500 transition">${escapeHtml(val)}</textarea>
-            </div>
-          `;
-        }
-        return `
-          <div>
-            <label for="field-${f.id}" class="block text-xs font-bold text-slate-700 mb-1">${f.label} ${reqStar}</label>
-            <input id="field-${f.id}" type="text" value="${escapeHtml(val)}" oninput="updateFieldValue('${f.id}', this.value)"
-              placeholder="${escapeHtml(f.placeholder || '')}"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-indigo-500 transition" />
-          </div>
-        `;
-      }).join('');
-    }
-
-    function updateFieldValue(fieldId, value) {
-      state.formValues[fieldId] = value;
-    }
-
-    function applyPreset(index) {
-      const tool = TOOLS.find((t) => t.id === state.activeToolId) || TOOLS[0];
-      const preset = tool.presets?.[index];
-      if (!preset) return;
-      state.formValues = { ...state.formValues, ...preset.values };
-      renderFormFields(tool);
-      showToast(`Loaded example: ${preset.label}`);
-    }
-
-    function clearCurrentForm() {
-      selectTool(state.activeToolId);
-      showToast('Form cleared');
-    }
 
     function escapeHtml(str) {
       return String(str || '')
@@ -1548,29 +838,272 @@
     }
 
     // =========================================================================
-    // 4. OPTIONAL PHOTO UPLOAD FOR POSTERS & GREETING CARDS
+    // 3. LANGUAGE & CREDIT UI CONTROLS
     // =========================================================================
-    function handleMediaUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      if (file.size > 4 * 1024 * 1024) {
-        showToast('Please upload an image smaller than 4 MB.');
-        return;
+    function getLanguageLabel(lang) {
+      if (lang === 'hi') return 'हिंदी';
+      if (lang === 'hinglish') return 'Hinglish';
+      return 'Simple English';
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      try {
+        localStorage.setItem(STORAGE_KEYS.lang, lang);
+      } catch (_) {}
+      updateLanguageUI();
+    }
+
+    function updateLanguageUI() {
+      ['en', 'hi', 'hinglish'].forEach((code) => {
+        const active = state.lang === code;
+        const deskBtn = document.getElementById(`lang-btn-${code}`);
+        const mobBtn = document.getElementById(`m-lang-btn-${code}`);
+        [deskBtn, mobBtn].forEach((btn) => {
+          if (!btn) return;
+          if (active) {
+            btn.className = btn.id.startsWith('m-')
+              ? 'flex-1 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition'
+              : 'px-3 py-1 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-xs transition';
+          } else {
+            btn.className = btn.id.startsWith('m-')
+              ? 'flex-1 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition'
+              : 'px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+          }
+        });
+      });
+      const badge = document.getElementById('output-lang-badge');
+      if (badge) badge.textContent = getLanguageLabel(state.lang);
+    }
+
+    function updateCreditUI() {
+      const badge = document.getElementById('credit-badge');
+      const proBtn = document.getElementById('pro-nav-btn');
+      if (state.isPro) {
+        if (badge) {
+          badge.textContent = '✨ Unlimited Pass Active';
+          badge.className = 'text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200';
+        }
+        if (proBtn) proBtn.textContent = 'Pro Active';
+      } else {
+        const left = Math.max(0, DAILY_FREE_LIMIT - state.runsUsedToday);
+        if (badge) {
+          badge.textContent = `${left} Free Run${left === 1 ? '' : 's'} Left`;
+          badge.className = left > 0
+            ? 'text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : 'text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200';
+        }
       }
+    }
+
+    // =========================================================================
+    // 4. CATEGORY TABS, TOOL GRID & DYNAMIC FORM RENDERING
+    // =========================================================================
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-tabs');
+      const descEl = document.getElementById('category-description');
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.activeCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition ${
+            isActive
+              ? 'bg-slate-900 text-white shadow-xs'
+              : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-slate-900'
+          }">
+            ${escapeHtml(cat.label)}
+          </button>
+        `;
+      }).join('');
+
+      const activeCat = CATEGORIES.find((c) => c.id === state.activeCategory) || CATEGORIES[0];
+      if (descEl) descEl.textContent = activeCat.description;
+      renderToolGrid();
+    }
+
+    function selectCategory(catId) {
+      state.activeCategory = catId;
+      renderCategoryFilters();
+    }
+
+    function renderToolGrid() {
+      const grid = document.getElementById('tool-grid');
+      if (!grid) return;
+
+      const visibleTools = state.activeCategory === 'all'
+        ? TOOLS
+        : TOOLS.filter((t) => t.category === state.activeCategory);
+
+      grid.innerHTML = visibleTools.map((tool) => {
+        const isActive = tool.id === state.activeToolId;
+        return `
+          <button onclick="selectTool('${tool.id}')" class="text-left p-3 sm:p-3.5 rounded-2xl bg-white border transition hover:border-indigo-300 flex flex-col justify-between ${
+            isActive ? 'tool-card-active' : 'border-slate-200/90'
+          }">
+            <div class="flex items-start justify-between gap-1.5">
+              <span class="text-xl sm:text-2xl">${tool.icon}</span>
+              ${
+                tool.badge
+                  ? `<span class="text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-md ${
+                      tool.isImageTool
+                        ? 'bg-pink-50 text-pink-700 border border-pink-200/70'
+                        : 'bg-indigo-50 text-indigo-700 border border-indigo-200/70'
+                    }">${escapeHtml(tool.badge)}</span>`
+                  : ''
+              }
+            </div>
+            <div class="mt-2.5">
+              <div class="font-bold text-xs sm:text-sm text-slate-900 leading-snug">${escapeHtml(tool.shortTitle)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 line-clamp-1">${escapeHtml(tool.shortDesc)}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTool(toolId) {
+      state.activeToolId = toolId;
+      const tool = TOOLS.find((t) => t.id === toolId) || TOOLS[0];
+      state.formValues = { ratio: '1:1' };
+
+      tool.fields.forEach((f) => {
+        if (f.type === 'select' && f.options?.length) {
+          state.formValues[f.id] = f.options[0];
+        } else {
+          state.formValues[f.id] = '';
+        }
+      });
+
+      const iconEl = document.getElementById('active-tool-icon');
+      const titleEl = document.getElementById('active-tool-title');
+      const subEl = document.getElementById('active-tool-subtitle');
+      if (iconEl) iconEl.textContent = tool.icon;
+      if (titleEl) titleEl.textContent = tool.title;
+      if (subEl) subEl.textContent = tool.subtitle;
+
+      renderPresetChips(tool);
+      renderDynamicFields(tool);
+
+      // Show/Configure Media & Visual Toggle Section
+      const mediaSection = document.getElementById('media-upload-section');
+      const visualToggle = document.getElementById('include-visual-toggle');
+      const visualLabel = document.getElementById('visual-toggle-label');
+      if (mediaSection) {
+        if (tool.isImageTool || tool.supportsImage) {
+          mediaSection.classList.remove('hidden');
+          state.includeVisual = true;
+          if (visualToggle) {
+            visualToggle.checked = true;
+            visualToggle.disabled = Boolean(tool.isImageTool);
+          }
+          if (visualLabel) {
+            visualLabel.textContent = tool.isImageTool
+              ? '🖼️ HD Poster / Card Artwork Enabled'
+              : '🖼️ Also Generate Matching Visual Card / Poster';
+          }
+        } else {
+          mediaSection.classList.add('hidden');
+          state.includeVisual = false;
+        }
+      }
+
+      renderToolGrid();
+    }
+
+    function toggleVisualGeneration(checked) {
+      state.includeVisual = Boolean(checked);
+    }
+
+    function renderPresetChips(tool) {
+      const container = document.getElementById('preset-chips');
+      if (!container) return;
+      container.innerHTML = (tool.presets || []).map((preset, idx) => `
+        <button type="button" onclick="applyPreset(${idx})" class="px-2.5 py-1 rounded-lg bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-xs font-semibold transition">
+          ⚡ ${escapeHtml(preset.label)}
+        </button>
+      `).join('');
+    }
+
+    function applyPreset(presetIdx) {
+      const tool = TOOLS.find((t) => t.id === state.activeToolId) || TOOLS[0];
+      const preset = tool.presets?.[presetIdx];
+      if (!preset) return;
+      Object.entries(preset.values || {}).forEach(([k, v]) => {
+        state.formValues[k] = v;
+      });
+      renderDynamicFields(tool);
+      showToast(`Loaded "${preset.label}" example`);
+    }
+
+    function renderDynamicFields(tool) {
+      const container = document.getElementById('dynamic-fields');
+      if (!container) return;
+
+      container.innerHTML = tool.fields.map((field) => {
+        const val = state.formValues[field.id] || '';
+        const reqStar = field.required ? '<span class="text-rose-500">*</span>' : '';
+
+        if (field.type === 'select') {
+          const opts = (field.options || []).map((opt) =>
+            `<option value="${escapeHtml(opt)}" ${val === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`
+          ).join('');
+          return `
+            <div>
+              <label for="field-${field.id}" class="block text-xs font-bold text-slate-700 mb-1">${escapeHtml(field.label)} ${reqStar}</label>
+              <select id="field-${field.id}" onchange="updateFieldValue('${field.id}', this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                ${opts}
+              </select>
+            </div>
+          `;
+        }
+
+        if (field.type === 'textarea') {
+          return `
+            <div>
+              <label for="field-${field.id}" class="block text-xs font-bold text-slate-700 mb-1">${escapeHtml(field.label)} ${reqStar}</label>
+              <textarea id="field-${field.id}" rows="3" oninput="updateFieldValue('${field.id}', this.value)" placeholder="${escapeHtml(field.placeholder || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">${escapeHtml(val)}</textarea>
+            </div>
+          `;
+        }
+
+        return `
+          <div>
+            <label for="field-${field.id}" class="block text-xs font-bold text-slate-700 mb-1">${escapeHtml(field.label)} ${reqStar}</label>
+            <input id="field-${field.id}" type="text" value="${escapeHtml(val)}" oninput="updateFieldValue('${field.id}', this.value)" placeholder="${escapeHtml(field.placeholder || '')}" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateFieldValue(fieldId, value) {
+      state.formValues[fieldId] = value;
+    }
+
+    function clearCurrentForm() {
+      selectTool(state.activeToolId);
+      showToast('Form cleared');
+    }
+
+    function handleMediaUpload(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const dataUrl = reader.result || '';
-        const base64 = String(dataUrl).split(',')[1] || '';
+        const result = String(reader.result || '');
+        const base64 = result.split(',')[1] || '';
         state.uploadedMedia = {
           name: file.name,
           mimeType: file.type || 'image/jpeg',
           base64,
-          dataUrl
+          dataUrl: result
         };
-        document.getElementById('media-preview-img').src = dataUrl;
-        document.getElementById('media-preview-name').textContent = file.name;
-        document.getElementById('media-preview-box').classList.remove('hidden');
-        showToast('Photo attached for poster/card!');
+        const previewBox = document.getElementById('media-preview-box');
+        const previewImg = document.getElementById('media-preview-img');
+        const previewName = document.getElementById('media-preview-name');
+        if (previewImg) previewImg.src = result;
+        if (previewName) previewName.textContent = file.name;
+        if (previewBox) previewBox.classList.remove('hidden');
       };
       reader.readAsDataURL(file);
     }
@@ -1583,8 +1116,170 @@
     }
 
     // =========================================================================
-    // 5. SMART OFFLINE FALLBACK TEMPLATES (WHEN OFFLINE OR SERVER UNAVAILABLE)
+    // 5. SMART OFFLINE FALLBACK & BUILT-IN HD POSTER/CARD RENDERER
     // =========================================================================
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 6) {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let linesDrawn = 0;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, y + linesDrawn * lineHeight);
+          linesDrawn++;
+          line = words[i];
+          if (linesDrawn >= maxLines) return y + linesDrawn * lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line && linesDrawn < maxLines) {
+        ctx.fillText(line, x, y + linesDrawn * lineHeight);
+        linesDrawn++;
+      }
+      return y + linesDrawn * lineHeight;
+    }
+
+    function renderInstantGraphicCard(tool, vals, ratio = '1:1') {
+      const dims = {
+        '1:1': [1080, 1080],
+        '4:5': [1080, 1350],
+        '9:16': [1080, 1920],
+        '16:9': [1280, 720]
+      };
+      const [w, h] = dims[ratio] || [1080, 1080];
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+
+      // Theme palettes by tool/style
+      let bg1 = '#1e1b4b', bg2 = '#4f46e5', accent = '#fbbf24', textCol = '#ffffff', subCol = '#e0e7ff', badgeText = 'SPECIAL ANNOUNCEMENT';
+      const styleStr = `${vals.style || ''} ${vals.cardCategory || ''} ${tool.id}`.toLowerCase();
+
+      if (styleStr.includes('birthday') || styleStr.includes('confetti') || styleStr.includes('floral')) {
+        bg1 = '#831843'; bg2 = '#ec4899'; accent = '#fde047'; textCol = '#ffffff'; subCol = '#fce7f3';
+        badgeText = (vals.cardCategory || 'WARMEST BIRTHDAY WISHES').toUpperCase();
+      } else if (styleStr.includes('appreciation') || styleStr.includes('certificate') || styleStr.includes('royal')) {
+        bg1 = '#0f172a'; bg2 = '#1e3a8a'; accent = '#f59e0b'; textCol = '#ffffff'; subCol = '#dbeafe';
+        badgeText = (vals.cardCategory || 'CERTIFICATE OF APPRECIATION').toUpperCase();
+      } else if (styleStr.includes('thank') || styleStr.includes('pastel')) {
+        bg1 = '#064e3b'; bg2 = '#059669'; accent = '#fcd34d'; textCol = '#ffffff'; subCol = '#d1fae5';
+        badgeText = 'WITH HEARTFELT GRATITUDE';
+      } else if (tool.id === 'eoss_sale' || styleStr.includes('sale')) {
+        bg1 = '#7f1d1d'; bg2 = '#dc2626'; accent = '#fde047'; textCol = '#ffffff'; subCol = '#fee2e2';
+        badgeText = 'LIMITED TIME MEGA OFFER';
+      } else if (tool.id === 'festive_offers') {
+        bg1 = '#7c2d12'; bg2 = '#ea580c'; accent = '#fef08a'; textCol = '#ffffff'; subCol = '#ffedd5';
+        badgeText = (vals.occasion || 'FESTIVE SPECIAL OFFER').toUpperCase();
+      } else if (tool.id === 'customer_notice' || tool.id === 'student_revision') {
+        bg1 = '#f8fafc'; bg2 = '#e2e8f0'; accent = '#4f46e5'; textCol = '#0f172a'; subCol = '#334155';
+        badgeText = tool.id === 'student_revision' ? 'QUICK REVISION SUMMARY CARD' : 'IMPORTANT PUBLIC NOTICE';
+      } else if (tool.id === 'product_description') {
+        bg1 = '#111827'; bg2 = '#312e81'; accent = '#34d399'; textCol = '#ffffff'; subCol = '#e5e7eb';
+        badgeText = 'FEATURED PRODUCT';
+      }
+
+      // Background gradient
+      const grad = ctx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, bg1);
+      grad.addColorStop(1, bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Decorative circles
+      ctx.save();
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.arc(w * 0.88, h * 0.14, w * 0.24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(w * 0.12, h * 0.88, w * 0.22, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Inner ornamental frame
+      const pad = Math.round(w * 0.065);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
+
+      // Extract headline, body, footer based on tool
+      const headline =
+        vals.headline ||
+        vals.productName ||
+        vals.shopName ||
+        vals.occasion ||
+        vals.issuer ||
+        vals.topic ||
+        tool.shortTitle;
+
+      const body =
+        vals.details ||
+        vals.features ||
+        vals.discountDetails ||
+        vals.offerDetails ||
+        vals.announcement ||
+        vals.examFocus ||
+        '';
+
+      const footer =
+        vals.priceOffer ||
+        vals.validity ||
+        vals.callToAction ||
+        vals.emergencyContact ||
+        vals.classSubject ||
+        'ZeroPrompt Studio';
+
+      const centerX = w / 2;
+      ctx.textAlign = 'center';
+
+      // Top Badge Pill
+      ctx.font = 'bold 24px Inter, sans-serif';
+      const pillW = Math.min(w - pad * 3, ctx.measureText(badgeText).width + 64);
+      const pillY = pad + 56;
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(centerX - pillW / 2, pillY, pillW, 50, 25);
+      ctx.fill();
+
+      ctx.fillStyle = textCol === '#0f172a' ? '#ffffff' : '#0f172a';
+      ctx.fillText(badgeText, centerX, pillY + 33);
+
+      // Main Headline
+      const headSize = headline.length > 36 ? 48 : 62;
+      ctx.font = `800 ${headSize}px Inter, sans-serif`;
+      ctx.fillStyle = textCol;
+      const afterHeadY = wrapCanvasText(ctx, headline, centerX, pillY + 135, w - pad * 3.2, headSize * 1.22, 4);
+
+      // Divider bar
+      ctx.fillStyle = accent;
+      ctx.fillRect(centerX - 70, afterHeadY + 18, 140, 6);
+
+      // Body details
+      const bodySize = body.length > 140 ? 30 : 34;
+      ctx.font = `500 ${bodySize}px Inter, sans-serif`;
+      ctx.fillStyle = subCol;
+      wrapCanvasText(ctx, body, centerX, afterHeadY + 82, w - pad * 3.4, bodySize * 1.38, 6);
+
+      // Bottom Highlight Strip
+      if (footer) {
+        const stripH = 68;
+        const stripY = h - pad - stripH - 36;
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.roundRect(pad + 36, stripY, w - (pad + 36) * 2, stripH, 16);
+        ctx.fill();
+
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillStyle = accent;
+        ctx.fillText(String(footer).slice(0, 65), centerX, stripY + 43);
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+
     function buildSmartFallbackOutput(tool, vals, lang, errorReason) {
       const note = errorReason
         ? `[Offline Template — Server AI unavailable: ${errorReason}]\n\n`
@@ -1749,6 +1444,12 @@
           } else if (shouldGenerateImage) {
             imageErrorReason = imgData.error || `Image HTTP ${imgRes.status}`;
           }
+        }
+
+        // Automatically render a crisp HD Poster/Card graphic if server image quota is 0 (Free Tier)
+        if (shouldGenerateImage && !imageUrl) {
+          imageUrl = renderInstantGraphicCard(tool, state.formValues, state.formValues.ratio || '1:1');
+          imageErrorReason = '';
         }
 
         const data = await res.json().catch(() => ({}));
