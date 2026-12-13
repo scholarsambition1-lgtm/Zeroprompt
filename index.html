@@ -1363,39 +1363,6 @@
       return canvas.toDataURL('image/png');
     }
 
-    function buildSmartFallbackOutput(tool, vals, lang, errorReason) {
-      const note = errorReason
-        ? `[Offline Template — Server AI unavailable: ${errorReason}]\n\n`
-        : '';
-
-      if (tool.id === 'student_revision') {
-        return `${note}📚 Topic: ${vals.topic || 'Selected Chapter'} (${vals.classSubject || 'Exam Revision'})\n\nLive Gemini AI is needed to generate verified subject-specific answers and numerical solutions for this topic. Please check your internet connection or try again in a moment.`;
-      }
-
-      if (tool.id === 'birthday_appreciation_studio') {
-        return `${note}🎉 ${vals.headline || 'Warmest Wishes!'}\n\n${vals.details || 'Wishing you happiness, appreciation, and continued success!'}\n\n— Sent with warm regards ✨`;
-      }
-
-      if (tool.id === 'ai_image_studio') {
-        return `${note}✨ ${vals.headline || 'Special Announcement!'}\n\n${vals.details || ''}\n\n📲 Message or visit us today to grab this offer!`;
-      }
-
-      if (tool.id === 'sales_purchase_enquiry') {
-        return `${note}Subject: ${vals.enquiryType || 'Commercial Enquiry'} — ${(vals.itemsAndQty || '').slice(0, 60)}\n\nDear Sir/Madam,\n\nWe would like to share the following ${vals.enquiryType || 'enquiry'} details:\n\n• Items & Quantity: ${vals.itemsAndQty || ''}\n• Delivery & Terms: ${vals.termsAndTimeline || ''}\n\nKindly share your response at the earliest convenience.\n\nWarm regards,\n${vals.companyInfo || 'Sales & Procurement Team'}`;
-      }
-
-      if (tool.id === 'office_email') {
-        return `${note}Subject: Regarding ${vals.emailPurpose || 'Update'} — ${vals.recipient || ''}\n\nDear ${vals.recipient || 'Sir/Madam'},\n\nI hope this email finds you well.\n\n${vals.keyPoints || ''}\n\nPlease let me know if you need any further information.\n\nBest regards,\n[Your Name]`;
-      }
-
-      const summary = Object.entries(vals)
-        .filter(([, v]) => String(v || '').trim())
-        .map(([k, v]) => `• ${k}: ${v}`)
-        .join('\n');
-
-      return `${note}${tool.title}\n\n${summary}\n\n(Connect to live server AI to expand this into full ${getLanguageLabel(lang)} copy.)`;
-    }
-
     // =========================================================================
     // 6. AI GENERATION ENGINE (PARALLEL FAST EXECUTION + SMART FALLBACK)
     // =========================================================================
